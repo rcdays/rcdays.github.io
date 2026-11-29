@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -174,7 +174,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
  <div class="bar">
   <a class="logo" href="#home" aria-label="RC Days Riyadh"><img src="img/logo-160.png" alt="RC Days logo" width="46" height="46"><b>RC DAYS</b></a>
   <nav class="links" id="nav" aria-label="Sections"></nav>
-  <button class="lang" id="lang" type="button" lang="ar">العربية</button>
+  <button class="lang" id="lang" type="button" lang="en">English</button>
  </div>
 </header>
 
@@ -385,8 +385,8 @@ const tileIds=["about","events","activities","videos","gallery","contact"];
 const $=id=>document.getElementById(id);
 const ext='target="_blank" rel="noopener"';
 const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]||""}</svg>`;
-let L="en";
-try{const s=localStorage.getItem("rcdays-lang");if(s==="ar"||s==="en")L=s}catch(e){}
+let L="ar";
+try{const s=sessionStorage.getItem("rcdays-lang");if(s==="ar"||s==="en")L=s}catch(e){}
 
 const ts=e=>e.date?Date.parse(e.date+":00+03:00"):NaN;
 const split=list=>{const now=Date.now(),up=[],past=[];list.forEach(e=>{const t=ts(e),u=e.until?Date.parse(e.until+":00+03:00"):t+6*3600e3;(!isNaN(t)&&u>=now?up:past).push({...e,ts:t})});
@@ -446,7 +446,7 @@ function render(){
  document.querySelectorAll(".rnav").forEach(nav=>{const [p,nx]=nav.querySelectorAll("button");p.setAttribute("aria-label",t.prev);nx.setAttribute("aria-label",t.next)});
  $("lbX").setAttribute("aria-label",t.close);
 }
-function setLang(n){const y=window.scrollY;L=n;try{localStorage.setItem("rcdays-lang",n)}catch(e){}render();window.scrollTo(0,y)}
+function setLang(n){const y=window.scrollY;L=n;try{sessionStorage.setItem("rcdays-lang",n)}catch(e){}render();window.scrollTo(0,y)}
 $("lang").addEventListener("click",()=>setLang(L==="en"?"ar":"en"));
 $("gal").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const p=PHOTOS[+b.dataset.i];
  $("lbImg").src=p.img;$("lbImg").alt=p[L];$("lbCap").textContent=p[L];$("lb").classList.add("on");$("lbX").focus()});
