@@ -349,7 +349,7 @@ demoNote:"Demo preview: items marked “Demo” are samples that show how upcomi
 demoTag:"Demo — not real",nextTag:"Next up",fDate:"Date",fLoc:"Location",fClass:"Classes",
 today:"Today",tomorrow:"Tomorrow",inDays:n=>"In "+n+" days",
 emptyUp:"Follow our official channels for upcoming events and announcements.",
-follow:"Follow on Instagram",watch:"Watch on YouTube",watchVid:"Watch the video →",srcIg:"Original on Instagram →",srcYt:"Original on YouTube →",
+follow:"Follow on Instagram",watch:"Watch on YouTube",watchVid:"Watch the video →",srcIg:"Original on Instagram →",followIg:"Follow us on Instagram →",followYt:"Follow us on YouTube →",srcYt:"Original on YouTube →",
 aboutKick:"About RC Days",aboutTitle:"Who we are",
 aboutP:"RC Days is a platform and community dedicated to radio-controlled sports in Saudi Arabia. It brings together enthusiasts of professional, high-performance RC cars, planes and boats, and gives them a space to connect, share experience, learn, compete and share the passion, through events and activities that enrich the experience and grow the community.",
 visionT:"Our vision",
@@ -369,7 +369,7 @@ demoNote:"معاينة تجريبية: العناصر المعلّمة بـ«ت�
 demoTag:"تجريبية — ليست حقيقية",nextTag:"الأقرب",fDate:"التاريخ",fLoc:"الموقع",fClass:"الفئات",
 today:"اليوم",tomorrow:"غدًا",inDays:n=>n==2?"بعد يومين":"بعد "+n.toLocaleString("ar-SA")+(n<=10?" أيام":" يومًا"),
 emptyUp:"تابعوا حساباتنا لمعرفة آخر الفعاليات والإعلانات.",
-follow:"تابعنا على إنستقرام",watch:"شاهد على يوتيوب",watchVid:"شاهد الفيديو ←",srcIg:"الأصل على إنستقرام ←",srcYt:"الأصل على يوتيوب ←",
+follow:"تابعنا على إنستقرام",watch:"شاهد على يوتيوب",watchVid:"شاهد الفيديو ←",srcIg:"الأصل على إنستقرام ←",followIg:"تابعنا على إنستقرام ←",followYt:"تابعنا على يوتيوب ←",srcYt:"الأصل على يوتيوب ←",
 aboutKick:"عن ارسي دايز",aboutTitle:"من نحن",
 aboutP:"RC Days منصة ومجتمع متخصص في عالم الرياضات اللاسلكية في المملكة العربية السعودية، تجمع عشاق السيارات والطائرات والقوارب اللاسلكية الاحترافية عالية الأداء، وتوفر لهم مساحة للتواصل وتبادل الخبرات والتعلّم والتنافس ومشاركة الشغف، من خلال الفعاليات والأنشطة التي تثري التجربة وتنمّي هذا المجتمع.",
 visionT:"رؤيتنا",
@@ -402,14 +402,14 @@ function renderUp(id,list){const t=T[L];
  const tags=e=>`<div class="tags">${e===f?`<span class="tag next">${esc(t.nextTag)}</span>`:""}${e.demo?`<span class="tag demo">${esc(t.demoTag)}</span>`:""}</div>`;
  const when=x=>`<div class="when"><span>${svg("clock")}${esc(x.time||"")}</span><span>${svg("pin")}${esc(x.loc||"")}</span>${x.classes?`<span class="mute">${svg("tag")}${esc(x.classes)}</span>`:""}</div>`;
  $(id).innerHTML=note+`<article class="feat"><div class="pic"><img src="${f.img}" alt="${esc(x.t)}"></div><div class="in">${tags(f)}<h3>${esc(x.t)}</h3><p class="mute" style="margin:0">${esc(x.d)}</p>${when(x)}
-  ${x.partners?`<p class="partners" style="margin:0">${esc(x.partners)}</p>`:""}<div class="big"><div class="d">${esc(x.range||fmt(f.ts,{day:"numeric",month:"long"}))}<small>${esc(fmt(f.ts,{weekday:"long",year:"numeric"}))}</small></div><span class="cd">${esc(countdown(f.ts))}</span>${f.link?`<a class="go" style="margin:0;padding:0;align-self:center" href="${esc(f.link)}" ${ext}>${esc(f.link.includes("youtube")?t.srcYt:t.srcIg)}</a>`:""}</div></div></article>`
+  ${x.partners?`<p class="partners" style="margin:0">${esc(x.partners)}</p>`:""}<div class="big"><div class="d">${esc(x.range||fmt(f.ts,{day:"numeric",month:"long"}))}<small>${esc(fmt(f.ts,{weekday:"long",year:"numeric"}))}</small></div><span class="cd">${esc(countdown(f.ts))}</span><a class="go" style="margin:0;padding:0;align-self:center" href="https://www.instagram.com/rc_days" ${ext}>${esc(t.followIg)}</a></div></div></article>`
   +(rest.length?`<div class="rows">${rest.map(e=>{const y=e[L];return `<article class="row"><div class="date"><small>${esc(fmt(e.ts,{weekday:"short"}))}</small><b>${esc(fmt(e.ts,{day:"numeric"}))}</b><small>${esc(fmt(e.ts,{month:"short",year:"numeric"}))}</small></div><div>${tags(e)}<h3 style="margin-top:4px">${esc(y.t)}</h3><p class="meta" style="margin:2px 0 0">${esc(y.d)}</p></div>${when(y)}<span class="cdt">${esc(countdown(e.ts))}</span></article>`}).join("")}</div>`:"")}
 
 function renderPast(id,list,isEvent){const t=T[L];
  $(id).innerHTML=list.map(e=>{const x=e[L],isYt=e.link&&e.link.includes("youtube");
   return `<article class="card${e.poster?" poster":""}"><div class="pic"><img src="${typeof e.poster==="string"?e.poster:e.img}" alt="${esc(x.t)}" loading="lazy">${!isEvent?`<span class="play"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span>`:""}</div><div class="in"><h3>${esc(x.t)}</h3>
   ${x.when||x.loc?`<dl class="facts">${x.when?`<dt>${esc(t.fDate)}</dt><dd>${esc(x.when)}</dd>`:""}${x.loc?`<dt>${esc(t.fLoc)}</dt><dd>${esc(x.loc)}</dd>`:""}${x.classes?`<dt>${esc(t.fClass)}</dt><dd>${esc(x.classes)}</dd>`:""}</dl>`:""}
-  <p>${esc(x.d)}</p>${e.link?`<a class="go" href="${esc(e.link)}" ${ext}>${esc(isEvent?(isYt?t.srcYt:t.srcIg):t.watchVid)}</a>`:""}</div></article>`}).join("");
+  <p>${esc(x.d)}</p><a class="go" href="https://www.youtube.com/@RC_days" ${ext}>${esc(t.followYt)}</a></div></article>`}).join("");
  resetRail(id)}
 
 function renderVideos(){
