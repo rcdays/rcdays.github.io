@@ -117,6 +117,9 @@ header{position:sticky;top:0;z-index:20;background:rgba(13,13,14,.94);backdrop-f
 .feat .pic{position:relative;min-height:220px;background:#1d1d21}
 .feat .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .feat .partners{font-size:13px;color:var(--mute)}
+.maplink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px;text-decoration-thickness:2px}
+.maplink:hover{color:var(--red2)}
+.maplink::after{content:" ↗";color:var(--red2);font-size:.85em}
 .feat .in{padding:clamp(16px,2.2vw,24px);display:flex;flex-direction:column;gap:8px}
 .feat h3{font-size:clamp(22px,2.6vw,28px);font-weight:800}
 .feat .when{display:grid;gap:4px;font-size:15px}
@@ -124,7 +127,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(13,13,14,.94);backdrop-f
 .big .d{font:800 clamp(28px,3.4vw,38px)/.95 var(--disp)}
 .big .d small{display:block;font:600 13px var(--body);color:#ffd6dc;margin-top:4px}
 .big .cd{padding:8px 14px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:15px;white-space:nowrap}
-@media(max-width:760px){.feat{grid-template-columns:1fr}.feat .pic{min-height:0;aspect-ratio:16/9;max-height:200px}}
+@media(max-width:760px){.feat{grid-template-columns:1fr}.feat .pic{min-height:0;height:200px}}
 .when span{display:flex;gap:8px;align-items:center}
 .when svg{flex:none;width:16px;height:16px;stroke:var(--mute);fill:none;stroke-width:2}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
@@ -288,7 +291,7 @@ const EVENTS=[
   ar:{t:"مونستر جام فري ستايل الكهربائي",when:"الجمعة ٣١ يوليو ٢٠٢٦، ٦ م – ١٢ ص",loc:"حديقة الديم، المونسية",classes:"كهربائية مفتوحة (بدون قيود للحجم)",d:"استعراض حر لسيارات المونستر الكهربائية، دقيقة لكل متسابق."}}
 ];
 const ACTIVITIES=[
- {date:"2026-12-11T14:00",img:"img/p-sand-hill-buggy.jpg",link:"https://www.instagram.com/rc_days",
+ {date:"2026-12-11T14:00",img:"img/p-sand-hill-buggy.jpg",link:"https://www.instagram.com/rc_days",map:"https://maps.app.goo.gl/JRbmkrRrnaQHYbvk7",
   en:{t:"Friday gathering at Rawdat Al-Kharrarah",time:"2:00 PM",loc:"Rawdat Al-Kharrarah, west of Riyadh",d:"An RC Days desert gathering at Rawdat Al-Kharrarah."},
   ar:{t:"تجمّع الجمعة في روضة الخرارة",time:"٢:٠٠ ظهرًا",loc:"روضة الخرارة، غرب مدينة الرياض",d:"تجمّع ارسي دايز البري في روضة الخرارة."}},
  {date:"",order:1,img:"img/yt1.jpg",link:"https://www.youtube.com/@RC_days/videos",
@@ -400,10 +403,10 @@ function renderUp(id,list){const t=T[L];
  const [f,...rest]=list,x=f[L];
  const note=list.some(e=>e.demo)?`<div class="demoNote" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20zM12 10v4M12 17v.5"/></svg><span>${esc(t.demoNote)}</span></div>`:"";
  const tags=e=>`<div class="tags">${e===f?`<span class="tag next">${esc(t.nextTag)}</span>`:""}${e.demo?`<span class="tag demo">${esc(t.demoTag)}</span>`:""}</div>`;
- const when=x=>`<div class="when"><span>${svg("clock")}${esc(x.time||"")}</span><span>${svg("pin")}${esc(x.loc||"")}</span>${x.classes?`<span class="mute">${svg("tag")}${esc(x.classes)}</span>`:""}</div>`;
- $(id).innerHTML=note+`<article class="feat"><div class="pic"><img src="${f.img}" alt="${esc(x.t)}"></div><div class="in">${tags(f)}<h3>${esc(x.t)}</h3><p class="mute" style="margin:0">${esc(x.d)}</p>${when(x)}
+ const when=(x,e)=>`<div class="when"><span>${svg("clock")}${esc(x.time||"")}</span><span>${svg("pin")}${e&&e.map?`<a class="maplink" href="${esc(e.map)}" ${ext}>${esc(x.loc||"")}</a>`:esc(x.loc||"")}</span>${x.classes?`<span class="mute">${svg("tag")}${esc(x.classes)}</span>`:""}</div>`;
+ $(id).innerHTML=note+`<article class="feat"><div class="pic"><img src="${f.img}" alt="${esc(x.t)}"></div><div class="in">${tags(f)}<h3>${esc(x.t)}</h3><p class="mute" style="margin:0">${esc(x.d)}</p>${when(x,f)}
   ${x.partners?`<p class="partners" style="margin:0">${esc(x.partners)}</p>`:""}<div class="big"><div class="d">${esc(x.range||fmt(f.ts,{day:"numeric",month:"long"}))}<small>${esc(fmt(f.ts,{weekday:"long",year:"numeric"}))}</small></div><span class="cd">${esc(countdown(f.ts))}</span><a class="go" style="margin:0;padding:0;align-self:center" href="https://www.instagram.com/rc_days" ${ext}>${esc(t.followIg)}</a></div></div></article>`
-  +(rest.length?`<div class="rows">${rest.map(e=>{const y=e[L];return `<article class="row"><div class="date"><small>${esc(fmt(e.ts,{weekday:"short"}))}</small><b>${esc(fmt(e.ts,{day:"numeric"}))}</b><small>${esc(fmt(e.ts,{month:"short",year:"numeric"}))}</small></div><div>${tags(e)}<h3 style="margin-top:4px">${esc(y.t)}</h3><p class="meta" style="margin:2px 0 0">${esc(y.d)}</p></div>${when(y)}<span class="cdt">${esc(countdown(e.ts))}</span></article>`}).join("")}</div>`:"")}
+  +(rest.length?`<div class="rows">${rest.map(e=>{const y=e[L];return `<article class="row"><div class="date"><small>${esc(fmt(e.ts,{weekday:"short"}))}</small><b>${esc(fmt(e.ts,{day:"numeric"}))}</b><small>${esc(fmt(e.ts,{month:"short",year:"numeric"}))}</small></div><div>${tags(e)}<h3 style="margin-top:4px">${esc(y.t)}</h3><p class="meta" style="margin:2px 0 0">${esc(y.d)}</p></div>${when(y,e)}<span class="cdt">${esc(countdown(e.ts))}</span></article>`}).join("")}</div>`:"")}
 
 function renderPast(id,list,isEvent){const t=T[L];
  $(id).innerHTML=list.map(e=>{const x=e[L],isYt=e.link&&e.link.includes("youtube");
