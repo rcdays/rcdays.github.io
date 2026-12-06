@@ -460,7 +460,7 @@ function wxFetch(lat,lon){const k=lat+","+lon;if(wxCache[k])return wxCache[k];
  if(saved&&Date.now()-saved.at<3*3600e3)return wxCache[k]=Promise.resolve(saved.d);
  return wxCache[k]=fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=temperature_2m,weather_code,is_day&timezone=Asia%2FRiyadh&forecast_days=16`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{try{sessionStorage.setItem("wx:"+k,JSON.stringify({at:Date.now(),d}))}catch(e){}return d})}
 function loadWx(){document.querySelectorAll(".wx").forEach(el=>{const t=T[L],ts=+el.dataset.ts,out=el.querySelector(".wxt");
- const acc=`<a class="acc" href="https://www.accuweather.com/${L==="ar"?"ar":"en"}/search-locations?query=${encodeURIComponent(el.dataset.q||"Riyadh")}" ${ext}>${esc(t.wxMore)}</a>`;
+ const acc="";
  wxFetch(el.dataset.lat,el.dataset.lon).then(d=>{const H=d.hourly,key=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Riyadh",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",hour12:false}).format(ts).replace(" ","T").slice(0,13)+":00",i=H.time.indexOf(key);
   if(i<0){out.innerHTML=`${esc(t.wxLabel)}: <span class="mute" style="font-weight:400">${esc(t.wxSoon)}</span>`+acc;return}
   const temp=Math.round(H.temperature_2m[i]),num=L==="ar"?temp.toLocaleString("ar-SA"):temp;
