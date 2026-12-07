@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RC Days Riyadh</title>
-<meta name="description" content="Discover RC Days Riyadh, a community celebrating radio-controlled cars, racing, drift, off-road activities, competitions, and unforgettable community events.">
-<meta name="description" lang="ar" content="اكتشف RC Days Riyadh، مجتمع شغوف بعالم السيارات اللاسلكية والسباقات والدرفت والأوف رود والفعاليات والتجمعات.">
-<meta property="og:title" content="RC Days Riyadh — Passion in your hands">
-<meta property="og:description" content="Discover RC Days Riyadh, a community celebrating radio-controlled cars, racing, drift, off-road activities, competitions, and unforgettable community events.">
+<title>RC Days | ارسي دايز</title>
+<meta name="description" content="Discover RC Days, a community celebrating radio-controlled cars, racing, drift, off-road activities, competitions, and unforgettable community events.">
+<meta name="description" lang="ar" content="اكتشف RC Days، مجتمع شغوف بعالم السيارات اللاسلكية والسباقات والدرفت والأوف رود والفعاليات والتجمعات.">
+<meta property="og:title" content="RC Days — Passion in your hands">
+<meta property="og:description" content="Discover RC Days, a community celebrating radio-controlled cars, racing, drift, off-road activities, competitions, and unforgettable community events.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rcdays.github.io/">
 <link rel="canonical" href="https://rcdays.github.io/">
@@ -184,7 +184,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
 <body>
 <header>
  <div class="bar">
-  <a class="logo" href="#home" aria-label="RC Days Riyadh"><img src="img/logo-160.png" alt="RC Days logo" width="46" height="46"><b>RC DAYS</b></a>
+  <a class="logo" href="#home" aria-label="RC Days"><img src="img/logo-160.png" alt="RC Days logo" width="46" height="46"><b>RC DAYS</b></a>
   <nav class="links" id="nav" aria-label="Sections"></nav>
   <button class="lang" id="lang" type="button" lang="en">English</button>
  </div>
@@ -352,7 +352,7 @@ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.
 
 const T={
 en:{nav:["Home","About","Events","Activities","Videos","Gallery","Contact"],
-heroKick:"Riyadh · Radio-controlled motorsport",heroTitle:"Passion in your hands.",
+heroKick:"Radio-controlled motorsport",heroTitle:"Passion in your hands.",
 heroLede:"RC Days is Saudi Arabia's RC community: championships, desert runs, drift, crawlers and monster trucks.",
 altBuggy:"RC buggy climbing the sand hill",altDrift:"RC drift car close-up",altCrawler:"Toyota Land Cruiser RC crawler among palm trees",
 tiles:{events:["Events","{n} upcoming"],activities:["Activities","{n} upcoming"],about:["About RC Days","Who we are"],videos:["Videos","Latest highlights"],gallery:["Gallery","Photos"],contact:["Contact","WhatsApp · socials"]},
@@ -370,9 +370,9 @@ visionP:"To be the leading, first-choice destination for the world of radio-cont
 vidKick:"Highlights",vidTitle:"Videos",vidAll:"All videos on YouTube →",
 galKick:"Gallery",galTitle:"Photos",galNote:"Swipe, then tap a photo to enlarge.",
 conKick:"Stay connected",conTitle:"Contact & follow us",
-footC:"© RC Days Riyadh",langBtn:"العربية",close:"Close",prev:"Previous",next:"Next"},
+footC:"© RC Days",langBtn:"العربية",close:"Close",prev:"Previous",next:"Next"},
 ar:{nav:["الرئيسية","عن ارسي دايز","الفعاليات","الأنشطة","الفيديوهات","الصور","تواصل معنا"],
-heroKick:"الرياض · رياضة السيارات اللاسلكية",heroTitle:"شغفك.. بين يديك",
+heroKick:"رياضة السيارات اللاسلكية",heroTitle:"شغفك.. بين يديك",
 heroLede:"ارسي دايز مجتمع السيارات اللاسلكية في المملكة: بطولات، طلعات برية، درفت، كراولر، ومونستر.",
 altBuggy:"سيارة لاسلكية تصعد التل الرملي",altDrift:"لقطة قريبة لسيارة درفت لاسلكية",altCrawler:"كراولر تويوتا لاند كروزر لاسلكي بين النخيل",
 tiles:{events:["الفعاليات","{n} قادمة"],activities:["الأنشطة","{n} قادمة"],about:["عن ارسي دايز","من نحن"],videos:["الفيديوهات","أحدث اللقطات"],gallery:["الصور","معرض الصور"],contact:["تواصل معنا","واتساب · حساباتنا"]},
@@ -390,7 +390,7 @@ visionP:"أن تكون RC Days الوجهة الرائدة والأولى لعا
 vidKick:"أبرز اللقطات",vidTitle:"الفيديوهات",vidAll:"كل الفيديوهات على يوتيوب ←",
 galKick:"المعرض",galTitle:"الصور",galNote:"اسحب ثم اضغط على الصورة لتكبيرها.",
 conKick:"ابقَ على تواصل",conTitle:"تواصل معنا وتابعنا",
-footC:"© RC Days Riyadh",langBtn:"English",close:"إغلاق",prev:"السابق",next:"التالي"}};
+footC:"© RC Days",langBtn:"English",close:"إغلاق",prev:"السابق",next:"التالي"}};
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const navIds=["home","about","events","activities","videos","gallery","contact"];
@@ -445,7 +445,7 @@ const railObs=new ResizeObserver(()=>rails.forEach(updRail));railObs.observe(doc
 function render(){
  const t=T[L];
  document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";
- document.title=L==="ar"?"RC Days Riyadh | ارسي دايز الرياض":"RC Days Riyadh";
+ document.title=L==="ar"?"RC Days | ارسي دايز":"RC Days";
  document.querySelectorAll("[data-t]").forEach(el=>{const k=el.dataset.t;if(typeof t[k]==="string")el.textContent=t[k]});
  document.querySelectorAll("[data-alt]").forEach(el=>el.alt=t[el.dataset.alt]);
  $("lang").textContent=t.langBtn;$("lang").lang=L==="ar"?"en":"ar";
