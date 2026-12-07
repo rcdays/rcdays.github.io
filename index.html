@@ -95,6 +95,9 @@ header{position:sticky;top:0;z-index:20;background:rgba(13,13,14,.94);backdrop-f
 .vision{border-radius:18px;padding:22px;background:linear-gradient(150deg,#2b0a10,var(--card) 60%);border:1px solid #4a121c;margin-top:18px}
 .vision h3{color:var(--red2);font-size:20px;margin-bottom:6px}
 .vision p{margin:0;font-size:17px;line-height:1.75}
+.aboutBody{max-width:860px}
+.heroLogo{display:block;width:84px;height:84px;margin-bottom:14px;filter:drop-shadow(0 8px 24px rgba(0,0,0,.55))}
+@media(max-width:600px){.heroLogo{width:68px;height:68px}}
 .badgeLogo{width:min(260px,70%);margin:0 auto;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))}
 .ph{color:var(--gold)}
 .rnav{display:flex;gap:8px}
@@ -194,6 +197,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
 <section class="band" id="home">
  <div class="wrap hero">
   <div>
+   <img class="heroLogo" src="img/logo.png" alt="RC Days logo" width="84" height="84">
    <span class="tagline">we are PROFESSIONALS</span>
    <p class="kick" data-t="heroKick"></p>
    <h1 data-t="heroTitle"></h1>
@@ -211,12 +215,11 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
 <section class="band alt" id="about">
  <div class="wrap">
   <div class="head"><div><p class="kick" data-t="aboutKick"></p><h2 data-t="aboutTitle"></h2></div></div>
-  <div class="two">
+  <div class="aboutBody">
    <div>
     <p style="font-size:18px;line-height:1.75" data-t="aboutP"></p>
     <div class="vision"><h3 data-t="visionT"></h3><p data-t="visionP"></p></div>
    </div>
-   <img class="badgeLogo" src="img/logo.png" alt="RC Days official logo — we are PROFESSIONALS">
   </div>
  </div>
 </section>
