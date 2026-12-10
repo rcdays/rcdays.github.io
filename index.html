@@ -101,6 +101,13 @@ header{position:sticky;top:0;z-index:20;background:rgba(13,13,14,.94);backdrop-f
 .badgeLogo{width:min(260px,70%);margin:0 auto;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))}
 .ph{color:var(--gold)}
 /* ---------- shop ---------- */
+.shopview{position:fixed;inset:0;z-index:55;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);display:none}
+.shopview.on{display:block}
+.shopbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(5vw,16px);background:rgba(13,13,14,.96);border-bottom:1px solid var(--line)}
+.shopbar b{font:800 20px var(--disp)}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:90px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px var(--body);cursor:pointer}
+.back:hover{border-color:var(--ink)}
+[dir=rtl] .back svg{transform:scaleX(-1)}
 .tile.shop{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;min-height:72px}
 .pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 @media(max-width:1000px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -148,10 +155,10 @@ header{position:sticky;top:0;z-index:20;background:rgba(13,13,14,.94);backdrop-f
 .qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .qty button{width:44px;height:44px;border:0;background:#0d0d0e;color:#fff;font-size:20px;cursor:pointer}
 .qty output{min-width:44px;text-align:center;font-weight:700}
-.cartfab{position:fixed;z-index:40;inset-inline-end:18px;inset-block-end:22px;display:none;align-items:center;gap:10px;min-height:52px;padding:0 18px;border-radius:999px;border:0;background:var(--red);color:#fff;font:700 16px var(--body);box-shadow:0 12px 30px rgba(227,18,45,.4);cursor:pointer}
+.cartfab{position:fixed;z-index:58;inset-inline-end:18px;inset-block-end:22px;display:none;align-items:center;gap:10px;min-height:52px;padding:0 18px;border-radius:999px;border:0;background:var(--red);color:#fff;font:700 16px var(--body);box-shadow:0 12px 30px rgba(227,18,45,.4);cursor:pointer}
 .cartfab.on{display:inline-flex}
 .cartfab span{background:#fff;color:var(--red);border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;padding:0 6px}
-@media(max-width:860px){.cartfab{inset-block-end:calc(78px + env(safe-area-inset-bottom))}}
+@media(max-width:860px){.cartfab{inset-block-end:calc(78px + env(safe-area-inset-bottom))}body.shopping .cartfab{inset-block-end:calc(18px + env(safe-area-inset-bottom))}}
 .drawer{position:fixed;inset-block:0;inset-inline-end:0;z-index:70;width:min(440px,100%);background:var(--panel);border-inline-start:1px solid var(--line);transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column}
 [dir=rtl] .drawer{transform:translateX(-105%)}
 .drawer.on{transform:none!important}
@@ -248,6 +255,12 @@ header{position:sticky;top:0;z-index:20;background:rgba(13,13,14,.94);backdrop-f
 .lb figure{margin:0;max-width:min(900px,100%);display:flex;flex-direction:column;gap:10px}
 .lb img{max-height:82vh;width:auto;margin:0 auto;border-radius:12px}
 .lb figcaption{text-align:center;color:#ddd}
+.lb img{touch-action:pan-y;user-select:none;-webkit-user-drag:none}
+.lbn{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1px solid #555;background:rgba(17,17,17,.85);color:#fff;cursor:pointer;display:grid;place-items:center}
+.lbn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.4}
+#lbPrev{left:14px}#lbNext{right:14px}
+.lbn[hidden]{display:none}
+@media(max-width:600px){.lbn{top:auto;bottom:22px;transform:none}#lbPrev{left:calc(50% - 64px)}#lbNext{right:calc(50% - 64px)}}
 .lb .x{position:absolute;inset-block-start:16px;inset-inline-end:16px;width:48px;height:48px;border-radius:50%;border:1px solid #555;background:#111;color:#fff;font-size:24px;cursor:pointer}
 .soc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:900px){.soc{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.soc{grid-template-columns:1fr}}
 .soc a{display:flex;align-items:center;gap:16px;padding:20px;border-radius:16px;background:var(--panel);border:1px solid var(--line);text-decoration:none}
@@ -315,8 +328,9 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
  </div>
 </section>
 
-<section class="band" id="shop">
- <div class="wrap">
+<section class="shopview" id="shop" aria-label="Shop">
+ <div class="shopbar"><button class="back" id="shopBack" type="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg><span data-t="back"></span></button><b data-t="shTitle"></b><span style="width:90px"></span></div>
+ <div class="wrap band" style="padding-top:24px">
   <div class="head"><div><p class="kick" data-t="shKick"></p><h2 data-t="shTitle"></h2><p data-t="shSub"></p></div></div>
   <div class="pgrid" id="pgrid"></div>
   <p class="shopnote" data-t="shNote"></p>
@@ -361,7 +375,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drTitle"><div class="dhead"><h3 id="drTitle" data-t="cartTitle"></h3><button class="mclose" style="position:static" id="drClose" type="button">×</button></div><div class="dlist" id="dlist"></div><div class="dfoot" id="dfoot"></div></aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true"><figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure><button class="x" id="lbX" type="button" aria-label="Close">×</button></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true"><figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure><button class="x" id="lbX" type="button" aria-label="Close">×</button><button class="lbn" id="lbPrev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="lbn" id="lbNext" type="button" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
 
 <script>
 {
@@ -480,7 +494,7 @@ emptyUp:"Follow our official channels for upcoming events and announcements.",
 follow:"Follow on Instagram",watch:"Watch on YouTube",watchVid:"Watch the video →",srcIg:"Original on Instagram →",shKick:"RC Days Shop",shTitle:"Shop",shSub:"Ready-to-run RC cars. Add to your cart and send your order on WhatsApp.",shNote:"Prices in Saudi Riyals. Orders are confirmed with you on WhatsApp before payment and delivery.",
 sar:"SAR",details:"View details",add:"Add to cart",added:"Added to cart",inCart:"In cart ✓",oneUnit:"One unit available",qtyL:"Quantity",specsT:"Specifications",incT:"Included",fType:"Type",fScale:"Scale",fDrive:"Drive",fColor:"Color",fBrand:"Brand",
 noImg:"Official photos coming soon",cartBtn:"Cart",cartTitle:"Your cart",cartEmpty:"Your cart is empty.",each:"each",remove:"Remove",subtotal:"Subtotal",total:"Total",orderWa:"Order via WhatsApp",clear:"Empty cart",
-waHi:"Hello RC Days, I would like to order:",waTotal:"Total",waThanks:"Thank you!",wxLabel:"Weather",wxLoading:"loading…",wxSoon:"forecast appears about 2 weeks before",wxMore:"AccuWeather",wxC:["Sunny","Mostly sunny","Partly cloudy","Cloudy","Fog","Drizzle","Rain","Snow","Showers","Thunderstorm","Clear","Mostly clear"],followIg:"Follow us on Instagram →",followYt:"Follow us on YouTube →",srcYt:"Original on YouTube →",
+waHi:"Hello RC Days, I would like to order:",back:"Back",waTotal:"Total",waThanks:"Thank you!",wxLabel:"Weather",wxLoading:"loading…",wxSoon:"forecast appears about 2 weeks before",wxMore:"AccuWeather",wxC:["Sunny","Mostly sunny","Partly cloudy","Cloudy","Fog","Drizzle","Rain","Snow","Showers","Thunderstorm","Clear","Mostly clear"],followIg:"Follow us on Instagram →",followYt:"Follow us on YouTube →",srcYt:"Original on YouTube →",
 aboutKick:"About RC Days",aboutTitle:"Who we are",
 aboutP:"RC Days is a platform and community dedicated to radio-controlled sports in Saudi Arabia. It brings together enthusiasts of professional, high-performance RC cars, planes and boats, and gives them a space to connect, share experience, learn, compete and share the passion, through events and activities that enrich the experience and grow the community.",
 visionT:"Our vision",
@@ -503,7 +517,7 @@ emptyUp:"تابعوا حساباتنا لمعرفة آخر الفعاليات و
 follow:"تابعنا على إنستقرام",watch:"شاهد على يوتيوب",watchVid:"شاهد الفيديو ←",srcIg:"الأصل على إنستقرام ←",shKick:"متجر RC Days",shTitle:"المتجر",shSub:"سيارات RC جاهزة للتشغيل. أضفها للسلة وأرسل طلبك عبر واتساب.",shNote:"الأسعار بالريال السعودي. نؤكد طلبك معك عبر واتساب قبل الدفع والتوصيل.",
 sar:"ر.س",details:"عرض التفاصيل",add:"أضف للسلة",added:"تمت الإضافة للسلة",inCart:"في السلة ✓",oneUnit:"متوفر قطعة واحدة",qtyL:"الكمية",specsT:"المواصفات",incT:"يشمل",fType:"النوع",fScale:"المقياس",fDrive:"الدفع",fColor:"اللون",fBrand:"الشركة",
 noImg:"الصور الرسمية قريبًا",cartBtn:"السلة",cartTitle:"سلة المشتريات",cartEmpty:"السلة فارغة.",each:"للقطعة",remove:"حذف",subtotal:"المجموع الفرعي",total:"الإجمالي",orderWa:"اطلب عبر واتساب",clear:"تفريغ السلة",
-waHi:"مرحبًا RC Days، أرغب بطلب:",waTotal:"الإجمالي",waThanks:"شكرًا!",wxLabel:"الطقس",wxLoading:"جارٍ التحميل…",wxSoon:"تظهر التوقعات قبل الموعد بأسبوعين تقريبًا",wxMore:"AccuWeather",wxC:["مشمس","مشمس غالبًا","غائم جزئيًا","غائم","ضباب","رذاذ","ممطر","ثلوج","زخات مطر","عاصفة رعدية","صافٍ","صافٍ غالبًا"],followIg:"تابعنا على إنستقرام ←",followYt:"تابعنا على يوتيوب ←",srcYt:"الأصل على يوتيوب ←",
+waHi:"مرحبًا RC Days، أرغب بطلب:",back:"رجوع",waTotal:"الإجمالي",waThanks:"شكرًا!",wxLabel:"الطقس",wxLoading:"جارٍ التحميل…",wxSoon:"تظهر التوقعات قبل الموعد بأسبوعين تقريبًا",wxMore:"AccuWeather",wxC:["مشمس","مشمس غالبًا","غائم جزئيًا","غائم","ضباب","رذاذ","ممطر","ثلوج","زخات مطر","عاصفة رعدية","صافٍ","صافٍ غالبًا"],followIg:"تابعنا على إنستقرام ←",followYt:"تابعنا على يوتيوب ←",srcYt:"الأصل على يوتيوب ←",
 aboutKick:"عن ارسي دايز",aboutTitle:"من نحن",
 aboutP:"RC Days منصة ومجتمع متخصص في عالم الرياضات اللاسلكية في المملكة العربية السعودية، تجمع عشاق السيارات والطائرات والقوارب اللاسلكية الاحترافية عالية الأداء، وتوفر لهم مساحة للتواصل وتبادل الخبرات والتعلّم والتنافس ومشاركة الشغف، من خلال الفعاليات والأنشطة التي تثري التجربة وتنمّي هذا المجتمع.",
 visionT:"رؤيتنا",
@@ -608,7 +622,8 @@ function renderShop(){const t=T[L];
  <div class="in"><h3>${esc(p.name)}</h3><p>${esc(x.d)}</p><div class="price">${esc(p.price.toLocaleString("en-US"))}<small>${esc(t.sar)}</small></div>
  <div class="pbtns"><button class="pbtn" type="button" data-open="${p.id}">${esc(t.details)}</button>${cart[p.id]?`<button class="pbtn" type="button" data-cart>${esc(t.inCart)}</button>`:`<button class="pbtn red" type="button" data-add="${p.id}">${esc(t.add)}</button>`}</div></div></article>`}).join("")}
 let mq=1,mimg=0,mid=null;
-function openProduct(id){mid=id;mq=1;mimg=0;drawModal();$("pmodal").classList.add("on");document.body.style.overflow="hidden";setTimeout(()=>$("pmClose")&&$("pmClose").focus(),0)}
+const lock=()=>{document.body.style.overflow=($("shop").classList.contains("on")||$("pmodal").classList.contains("on")||$("drawer").classList.contains("on"))?"hidden":""};
+function openProduct(id){mid=id;mq=1;mimg=0;drawModal();$("pmodal").classList.add("on");lock();setTimeout(()=>$("pmClose")&&$("pmClose").focus(),0)}
 function drawModal(){const p=P(mid),x=p[L],t=T[L];if(!p)return;
  const specs=[[t.fBrand,p.brand],[t.fType,x.type],[t.fScale,x.scale],[t.fDrive,x.drive],[t.fColor,x.color]].filter(r=>r[1]);
  $("pmbox").innerHTML=`<button class="mclose" id="pmClose" type="button" aria-label="${esc(t.close)}">×</button>
@@ -620,7 +635,7 @@ function drawModal(){const p=P(mid),x=p[L],t=T[L];if(!p)return;
  ${x.inc.length?`<div><h4 style="margin:0 0 6px;font-size:16px">${esc(t.incT)}</h4><ul style="margin:0;padding-inline-start:20px">${x.inc.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>`:""}
  <p class="mute" style="margin:0;font-size:14px">${esc(t.oneUnit)}</p>
  ${cart[p.id]?`<button class="pbtn" type="button" data-cart style="min-height:50px">${esc(t.inCart)}</button>`:`<button class="pbtn red" type="button" id="madd" style="min-height:50px">${esc(t.add)} · ${esc(money(p.price))}</button>`}</div>`}
-function closeModal(){$("pmodal").classList.remove("on");document.body.style.overflow="";mid=null}
+function closeModal(){$("pmodal").classList.remove("on");lock();mid=null}
 function addToCart(id){cart[id]=1;saveCart();renderShop();toast(T[L].added)}
 let tt;function toast(s){const e=$("toast");e.textContent=s;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),1800)}
 function cartTotals(){let n=0,sum=0;for(const k in cart){const p=P(k);if(p){n++;sum+=p.price}}return{n,sum}}
@@ -637,24 +652,37 @@ function waText(){const t=T[L];let s=t.waHi+"\n\n",i=0,sum=0;
   s+=`${i}) ${p.name} — ${money(p.price)}\n`}
  return s+`\n${t.waTotal}: ${money(sum)}\n\n${t.waThanks}`}
 const waLink=()=>"https://wa.me/"+WA+"?text="+encodeURIComponent(waText());
-function openDrawer(){renderCart();$("drawer").classList.add("on");document.body.style.overflow="hidden";$("drClose").focus()}
-function closeDrawer(){$("drawer").classList.remove("on");document.body.style.overflow=""}
-document.addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(o){openProduct(o.dataset.open);return}
+function openDrawer(){renderCart();$("drawer").classList.add("on");lock();$("drClose").focus()}
+function closeDrawer(){$("drawer").classList.remove("on");lock()}
+function openShop(push){$("shop").classList.add("on");document.body.classList.add("shopping");$("shop").scrollTop=0;lock();if(push&&location.hash!=="#shop")history.pushState(null,"","#shop");setTimeout(()=>$("shopBack").focus(),0)}
+function closeShop(pop){if(!$("shop").classList.contains("on"))return;$("shop").classList.remove("on");document.body.classList.remove("shopping");closeModal();lock();if(!pop&&location.hash==="#shop")history.pushState(null,"",location.pathname+location.search)}
+addEventListener("popstate",()=>{location.hash==="#shop"?openShop(false):closeShop(true)});
+document.addEventListener("click",e=>{const sl=e.target.closest('a[href="#shop"]');if(sl){e.preventDefault();openShop(true);return}
+ if(e.target.closest("#shopBack")){closeShop(false);return}
+ const o=e.target.closest("[data-open]");if(o){openProduct(o.dataset.open);return}
  const a=e.target.closest("[data-add]");if(a){addToCart(a.dataset.add);return}
  if(e.target.id==="pmodal"||e.target.closest("#pmClose")){closeModal();return}
  const th=e.target.closest("[data-th]");if(th){mimg=+th.dataset.th;drawModal();return}
- if(e.target.closest("#pmMain")){const p=P(mid);if(p&&p.imgs[mimg]){$("lbImg").src=p.imgs[mimg];$("lbImg").alt=p.name;$("lbCap").textContent=p.name;$("lb").classList.add("on")}return}
+ if(e.target.closest("#pmMain")){const p=P(mid);if(p&&p.imgs[mimg])openLb(p.imgs.map(s=>({src:s,cap:p.name})),mimg);return}
  if(e.target.closest("#madd")){addToCart(mid);closeModal();return}
  const dc=e.target.closest("[data-cart]");if(dc){closeModal();openDrawer();return}
  const rm=e.target.closest("[data-rm]");if(rm){delete cart[rm.dataset.rm];saveCart();renderShop();return}
  if(e.target.closest("#cclear")){cart={};saveCart();renderShop();return}
  if(e.target.closest("#cartfab")){openDrawer();return}
  if(e.target.closest("#drClose")){closeDrawer();return}});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("lb").classList.contains("on"))return;closeModal();closeDrawer()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("lb").classList.contains("on"))return;if($("pmodal").classList.contains("on")||$("drawer").classList.contains("on")){closeModal();closeDrawer()}else closeShop(false)}});
 function setLang(n){const y=window.scrollY;L=n;try{sessionStorage.setItem("rcdays-lang",n)}catch(e){}render();window.scrollTo(0,y)}
 $("lang").addEventListener("click",()=>setLang(L==="en"?"ar":"en"));
-$("gal").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const p=PHOTOS[+b.dataset.i];
- $("lbImg").src=p.img;$("lbImg").alt=p[L];$("lbCap").textContent=p[L];$("lb").classList.add("on");$("lbX").focus()});
+let lbItems=[],lbI=0;
+function openLb(items,i){lbItems=items;lbI=i;showLb();$("lb").classList.add("on");$("lbX").focus()}
+function showLb(){const it=lbItems[lbI];if(!it)return;$("lbImg").src=it.src;$("lbImg").alt=it.cap;$("lbCap").textContent=lbItems.length>1?`${it.cap} · ${lbI+1}/${lbItems.length}`:it.cap;$("lbPrev").hidden=$("lbNext").hidden=lbItems.length<2}
+function lbStep(d){if(lbItems.length<2)return;lbI=(lbI+d+lbItems.length)%lbItems.length;showLb()}
+$("lbPrev").addEventListener("click",e=>{e.stopPropagation();lbStep(-1)});
+$("lbNext").addEventListener("click",e=>{e.stopPropagation();lbStep(1)});
+document.addEventListener("keydown",e=>{if(!$("lb").classList.contains("on"))return;if(e.key==="ArrowRight")lbStep(1);else if(e.key==="ArrowLeft")lbStep(-1)});
+{let sx=null,sy=0;$("lb").addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+ $("lb").addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))lbStep(dx<0?1:-1)},{passive:true});}
+$("gal").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;openLb(PHOTOS.map(p=>({src:p.img,cap:p[L]})),+b.dataset.i)});
 const closeLb=()=>$("lb").classList.remove("on");
 $("lbX").addEventListener("click",closeLb);
 $("lb").addEventListener("click",e=>{if(e.target.id==="lb")closeLb()});
@@ -662,6 +690,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLb()});
 const secObs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.id===en.target.id))}})},{rootMargin:"-45% 0px -50% 0px"});
 navIds.forEach(id=>secObs.observe($(id)));
 render();
+if(location.hash==="#shop")openShop(false);
 }
 </script>
 </body>
