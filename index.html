@@ -101,8 +101,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(13,13,14,.94);backdrop-f
 .badgeLogo{width:min(260px,70%);margin:0 auto;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))}
 .ph{color:var(--gold)}
 /* ---------- shop ---------- */
-.tile.shop{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;min-height:72px;background:linear-gradient(110deg,#e3122d,#8d0a1c);border-color:#e3122d}
-.tile.shop svg{stroke:#fff}.tile.shop small{color:#ffd6dc}
+.tile.shop{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;min-height:72px}
 .pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 @media(max-width:1000px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.pgrid{grid-template-columns:1fr}}
@@ -171,7 +170,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(13,13,14,.94);backdrop-f
 .tot{display:flex;justify-content:space-between;font-size:15px;color:var(--mute)}
 .tot.big{font:800 22px var(--body);color:var(--ink)}
 .dempty{color:var(--mute);text-align:center;padding:40px 10px}
-.toast{position:fixed;z-index:80;inset-inline:0;inset-block-start:84px;margin:auto;width:max-content;max-width:90vw;padding:10px 18px;border-radius:999px;background:#1fa855;color:#fff;font-weight:700;opacity:0;transform:translateY(-10px);transition:.25s;pointer-events:none}
+.toast{position:fixed;z-index:80;inset-inline:0;inset-block-end:150px;margin:auto;width:max-content;max-width:90vw;padding:10px 18px;border-radius:999px;background:#1fa855;color:#fff;font-weight:700;opacity:0;transform:translateY(-10px);transition:.25s;pointer-events:none}
 .toast.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.drawer,.toast,.prod{transition:none}}
 
@@ -438,7 +437,7 @@ const PRODUCTS=[
   en:{d:"1/10 4WD ready-to-run rock crawler with an official Toyota FJ Cruiser body.",type:"Rock crawler, RTR",scale:"1/10",drive:"4WD",color:"Beige",inc:[]},
   ar:{d:"كراولر صخور 1/10 دفع رباعي جاهز للتشغيل، بهيكل تويوتا FJ كروزر الرسمي.",type:"كراولر صخور، جاهز للتشغيل RTR",scale:"1/10",drive:"رباعي 4WD",color:"بيج",inc:[]}},
  {id:"arrma-typhon-6s",brand:"ARRMA",price:2500,name:"Arrma Typhon 6S 1/8 BLX 4WD RTR V4",
-  imgs:[],
+  imgs:["https://www.horizonhobby.com/dw/image/v2/BFBR_PRD/on/demandware.static/-/Sites-horizon-master/default/dw58b16b1e/Images/ARA/ARA106046_A0_JAMB2HTE.jpg?sw=1200&sh=1200&sm=fit","https://www.horizonhobby.com/on/demandware.static/-/Sites-horizon-master/default/TowerHypeImages/arad80_action_1160.jpg","https://www.horizonhobby.com/on/demandware.static/-/Sites-horizon-master/default/TowerHypeImages/arad80_body_550.jpg"],
   en:{d:"1/8 4WD brushless speed buggy, ready to run, with battery and charger included.",type:"Buggy, RTR",scale:"1/8",drive:"4WD",color:"Red/Black",inc:["HRB 14.8V 6000mAh battery","Charger"]},
   ar:{d:"باقي سرعة 1/8 دفع رباعي بمحرك براشلس، جاهز للتشغيل مع البطارية والشاحن.",type:"باقي، جاهز للتشغيل RTR",scale:"1/8",drive:"رباعي 4WD",color:"أحمر/أسود",inc:["بطارية HRB 14.8V 6000mAh","شاحن"]}},
  {id:"hpi-blitz-flux",brand:"HPI Racing",price:1700,name:"RTR Blitz Flux 1/10th Scale 2WD Electric Short Course Truck",
@@ -470,7 +469,7 @@ en:{nav:["Home","About","Events","Activities","Shop","Videos","Gallery","Contact
 heroKick:"Radio-controlled motorsport",heroTitle:"Passion in your hands.",
 heroLede:"RC Days is Saudi Arabia's RC community: championships, desert runs, drift, crawlers and monster trucks.",
 altBuggy:"RC buggy climbing the sand hill",altDrift:"RC drift car close-up",altCrawler:"Toyota Land Cruiser RC crawler among palm trees",
-tiles:{shop:["Shop","RC cars · order via WhatsApp"],events:["Events","{n} upcoming"],activities:["Activities","{n} upcoming"],about:["About RC Days","Who we are"],videos:["Videos","Latest highlights"],gallery:["Gallery","Photos"],contact:["Contact","WhatsApp · socials"]},
+tiles:{shop:["Shop","RC cars · order on WhatsApp"],events:["Events","{n} upcoming"],activities:["Activities","{n} upcoming"],about:["About RC Days","Who we are"],videos:["Videos","Latest highlights"],gallery:["Gallery","Photos"],contact:["Contact","WhatsApp · socials"]},
 evKick:"Championships",evTitle:"Events",evSub:"The next event comes first; past events are below.",pastEv:"Past events",
 acKick:"Gatherings & trips",acTitle:"Activities",acSub:"The next activity comes first; past activities are below.",pastAc:"Past activities",
 demoNote:"Demo preview: items marked “Demo” are samples that show how upcoming dates will look. They are not real or announced RC Days events.",
@@ -478,7 +477,7 @@ demoTag:"Demo — not real",nextTag:"Next up",fDate:"Date",fLoc:"Location",fClas
 today:"Today",tomorrow:"Tomorrow",inDays:n=>"In "+n+" days",
 emptyUp:"Follow our official channels for upcoming events and announcements.",
 follow:"Follow on Instagram",watch:"Watch on YouTube",watchVid:"Watch the video →",srcIg:"Original on Instagram →",shKick:"RC Days Shop",shTitle:"Shop",shSub:"Ready-to-run RC cars. Add to your cart and send your order on WhatsApp.",shNote:"Prices in Saudi Riyals. Orders are confirmed with you on WhatsApp before payment and delivery.",
-sar:"SAR",details:"View details",add:"Add to cart",added:"Added to cart",qtyL:"Quantity",specsT:"Specifications",incT:"Included",fType:"Type",fScale:"Scale",fDrive:"Drive",fColor:"Color",fBrand:"Brand",
+sar:"SAR",details:"View details",add:"Add to cart",added:"Added to cart",inCart:"In cart ✓",oneUnit:"One unit available",qtyL:"Quantity",specsT:"Specifications",incT:"Included",fType:"Type",fScale:"Scale",fDrive:"Drive",fColor:"Color",fBrand:"Brand",
 noImg:"Official photos coming soon",cartBtn:"Cart",cartTitle:"Your cart",cartEmpty:"Your cart is empty.",each:"each",remove:"Remove",subtotal:"Subtotal",total:"Total",orderWa:"Order via WhatsApp",clear:"Empty cart",
 waHi:"Hello RC Days, I would like to order:",waTotal:"Total",waThanks:"Thank you!",wxLabel:"Weather",wxLoading:"loading…",wxSoon:"forecast appears about 2 weeks before",wxMore:"AccuWeather",wxC:["Sunny","Mostly sunny","Partly cloudy","Cloudy","Fog","Drizzle","Rain","Snow","Showers","Thunderstorm","Clear","Mostly clear"],followIg:"Follow us on Instagram →",followYt:"Follow us on YouTube →",srcYt:"Original on YouTube →",
 aboutKick:"About RC Days",aboutTitle:"Who we are",
@@ -501,7 +500,7 @@ demoTag:"تجريبية — ليست حقيقية",nextTag:"الأقرب",fDate:
 today:"اليوم",tomorrow:"غدًا",inDays:n=>n==2?"بعد يومين":"بعد "+n.toString()+(n<=10?" أيام":" يومًا"),
 emptyUp:"تابعوا حساباتنا لمعرفة آخر الفعاليات والإعلانات.",
 follow:"تابعنا على إنستقرام",watch:"شاهد على يوتيوب",watchVid:"شاهد الفيديو ←",srcIg:"الأصل على إنستقرام ←",shKick:"متجر RC Days",shTitle:"المتجر",shSub:"سيارات RC جاهزة للتشغيل. أضفها للسلة وأرسل طلبك عبر واتساب.",shNote:"الأسعار بالريال السعودي. نؤكد طلبك معك عبر واتساب قبل الدفع والتوصيل.",
-sar:"ر.س",details:"عرض التفاصيل",add:"أضف للسلة",added:"تمت الإضافة للسلة",qtyL:"الكمية",specsT:"المواصفات",incT:"يشمل",fType:"النوع",fScale:"المقياس",fDrive:"الدفع",fColor:"اللون",fBrand:"الشركة",
+sar:"ر.س",details:"عرض التفاصيل",add:"أضف للسلة",added:"تمت الإضافة للسلة",inCart:"في السلة ✓",oneUnit:"متوفر قطعة واحدة",qtyL:"الكمية",specsT:"المواصفات",incT:"يشمل",fType:"النوع",fScale:"المقياس",fDrive:"الدفع",fColor:"اللون",fBrand:"الشركة",
 noImg:"الصور الرسمية قريبًا",cartBtn:"السلة",cartTitle:"سلة المشتريات",cartEmpty:"السلة فارغة.",each:"للقطعة",remove:"حذف",subtotal:"المجموع الفرعي",total:"الإجمالي",orderWa:"اطلب عبر واتساب",clear:"تفريغ السلة",
 waHi:"مرحبًا RC Days، أرغب بطلب:",waTotal:"الإجمالي",waThanks:"شكرًا!",wxLabel:"الطقس",wxLoading:"جارٍ التحميل…",wxSoon:"تظهر التوقعات قبل الموعد بأسبوعين تقريبًا",wxMore:"AccuWeather",wxC:["مشمس","مشمس غالبًا","غائم جزئيًا","غائم","ضباب","رذاذ","ممطر","ثلوج","زخات مطر","عاصفة رعدية","صافٍ","صافٍ غالبًا"],followIg:"تابعنا على إنستقرام ←",followYt:"تابعنا على يوتيوب ←",srcYt:"الأصل على يوتيوب ←",
 aboutKick:"عن ارسي دايز",aboutTitle:"من نحن",
@@ -515,7 +514,7 @@ footC:"© RC Days",langBtn:"English",close:"إغلاق",prev:"السابق",next
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const navIds=["home","about","events","activities","shop","videos","gallery","contact"];
-const tileIds=["shop","about","events","activities","videos","gallery","contact"];
+const tileIds=["about","events","activities","videos","gallery","contact","shop"];
 const $=id=>document.getElementById(id);
 const ext='target="_blank" rel="noopener"';
 const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]||""}</svg>`;
@@ -598,6 +597,7 @@ function loadWx(){document.querySelectorAll(".wx").forEach(el=>{const t=T[L],ts=
 
 /* ---------- shop logic ---------- */
 let cart={};try{cart=JSON.parse(localStorage.getItem("rcdays-cart")||"{}")||{}}catch(e){cart={}}
+for(const k in cart)cart[k]=1;
 const P=id=>PRODUCTS.find(p=>p.id===id);
 const money=n=>n.toLocaleString("en-US")+" "+T[L].sar;
 const saveCart=()=>{for(const k in cart)if(!P(k)||cart[k]<1)delete cart[k];try{localStorage.setItem("rcdays-cart",JSON.stringify(cart))}catch(e){}renderCart()};
@@ -605,7 +605,7 @@ const imgOrNo=(p,src,cls)=>src?`<img src="${esc(src)}" alt="${esc(p.name)}" load
 function renderShop(){const t=T[L];
  $("pgrid").innerHTML=PRODUCTS.map(p=>{const x=p[L];return `<article class="prod"><button class="pimg" type="button" data-open="${p.id}" aria-label="${esc(t.details)}: ${esc(p.name)}">${imgOrNo(p,p.imgs[0])}<span class="brand">${esc(p.brand)}</span></button>
  <div class="in"><h3>${esc(p.name)}</h3><p>${esc(x.d)}</p><div class="price">${esc(p.price.toLocaleString("en-US"))}<small>${esc(t.sar)}</small></div>
- <div class="pbtns"><button class="pbtn" type="button" data-open="${p.id}">${esc(t.details)}</button><button class="pbtn red" type="button" data-add="${p.id}">${esc(t.add)}</button></div></div></article>`}).join("")}
+ <div class="pbtns"><button class="pbtn" type="button" data-open="${p.id}">${esc(t.details)}</button>${cart[p.id]?`<button class="pbtn" type="button" data-cart>${esc(t.inCart)}</button>`:`<button class="pbtn red" type="button" data-add="${p.id}">${esc(t.add)}</button>`}</div></div></article>`}).join("")}
 let mq=1,mimg=0,mid=null;
 function openProduct(id){mid=id;mq=1;mimg=0;drawModal();$("pmodal").classList.add("on");document.body.style.overflow="hidden";setTimeout(()=>$("pmClose")&&$("pmClose").focus(),0)}
 function drawModal(){const p=P(mid),x=p[L],t=T[L];if(!p)return;
@@ -617,39 +617,36 @@ function drawModal(){const p=P(mid),x=p[L],t=T[L];if(!p)return;
  <div class="price" style="margin:0">${esc(p.price.toLocaleString("en-US"))}<small>${esc(t.sar)}</small></div>
  <div><h4 style="margin:0 0 6px;font-size:16px">${esc(t.specsT)}</h4><dl class="specs">${specs.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl></div>
  ${x.inc.length?`<div><h4 style="margin:0 0 6px;font-size:16px">${esc(t.incT)}</h4><ul style="margin:0;padding-inline-start:20px">${x.inc.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>`:""}
- <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span>${esc(t.qtyL)}</span><div class="qty"><button type="button" id="mqm" aria-label="-">−</button><output id="mqv">${mq}</output><button type="button" id="mqp" aria-label="+">+</button></div></div>
- <button class="pbtn red" type="button" id="madd" style="min-height:50px">${esc(t.add)} · ${esc(money(p.price*mq))}</button></div>`}
+ <p class="mute" style="margin:0;font-size:14px">${esc(t.oneUnit)}</p>
+ ${cart[p.id]?`<button class="pbtn" type="button" data-cart style="min-height:50px">${esc(t.inCart)}</button>`:`<button class="pbtn red" type="button" id="madd" style="min-height:50px">${esc(t.add)} · ${esc(money(p.price))}</button>`}</div>`}
 function closeModal(){$("pmodal").classList.remove("on");document.body.style.overflow="";mid=null}
-function addToCart(id,q){cart[id]=(cart[id]||0)+q;saveCart();toast(T[L].added)}
+function addToCart(id){cart[id]=1;saveCart();renderShop();toast(T[L].added)}
 let tt;function toast(s){const e=$("toast");e.textContent=s;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),1800)}
-function cartTotals(){let n=0,sum=0;for(const k in cart){const p=P(k);if(p){n+=cart[k];sum+=cart[k]*p.price}}return{n,sum}}
+function cartTotals(){let n=0,sum=0;for(const k in cart){const p=P(k);if(p){n++;sum+=p.price}}return{n,sum}}
 function renderCart(){const t=T[L],{n,sum}=cartTotals();
  $("cartcount").textContent=n;$("cartfab").classList.toggle("on",n>0);
  const ids=Object.keys(cart).filter(P);
  $("dlist").innerHTML=ids.length?ids.map(k=>{const p=P(k),q=cart[k];return `<div class="citem"><div class="ci">${p.imgs[0]?`<img src="${esc(p.imgs[0])}" alt="">`:`<i>${esc(p.brand)}</i>`}</div><div><b>${esc(p.name)}</b>
- <div class="crow"><span class="mute">${esc(money(p.price))} ${esc(t.each)}</span><div class="qty"><button type="button" data-cq="${k}" data-d="-1" aria-label="-">−</button><output>${q}</output><button type="button" data-cq="${k}" data-d="1" aria-label="+">+</button></div></div>
- <div class="crow"><button class="rm" type="button" data-rm="${k}">${esc(t.remove)}</button><b style="direction:ltr">${esc(money(p.price*q))}</b></div></div></div>`}).join(""):`<p class="dempty">${esc(t.cartEmpty)}</p>`;
+ <div class="crow"><button class="rm" type="button" data-rm="${k}">${esc(t.remove)}</button><b style="direction:ltr">${esc(money(p.price))}</b></div></div></div>`}).join(""):`<p class="dempty">${esc(t.cartEmpty)}</p>`;
  $("dfoot").innerHTML=ids.length?`<div class="tot"><span>${esc(t.subtotal)}</span><span>${esc(money(sum))}</span></div><div class="tot big"><span>${esc(t.total)}</span><span>${esc(money(sum))}</span></div>
  <a class="pbtn wa" style="min-height:52px" href="${waLink()}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.9 12.3c-.3-.1-1.6-.8-1.8-.9-.3-.1-.4-.1-.6.1l-.8 1c-.2.2-.3.2-.6.1a7 7 0 0 1-3.4-3c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5 5 0 0 0 1.1 2.7 12 12 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.6-.6 1.8-1.3.2-.6.2-1.1.2-1.3-.1 0-.3-.1-.6-.2z"/></svg>${esc(t.orderWa)}</a>
  <button class="rm" type="button" id="cclear" style="justify-self:center">${esc(t.clear)}</button>`:""}
 function waText(){const t=T[L];let s=t.waHi+"\n\n",i=0,sum=0;
- for(const k in cart){const p=P(k);if(!p)continue;const q=cart[k];i++;sum+=q*p.price;
-  s+=`${i}) ${p.name}\n   ${t.qtyL}: ${q} × ${money(p.price)} = ${money(q*p.price)}\n`}
+ for(const k in cart){const p=P(k);if(!p)continue;i++;sum+=p.price;
+  s+=`${i}) ${p.name} — ${money(p.price)}\n`}
  return s+`\n${t.waTotal}: ${money(sum)}\n\n${t.waThanks}`}
 const waLink=()=>"https://wa.me/"+WA+"?text="+encodeURIComponent(waText());
 function openDrawer(){renderCart();$("drawer").classList.add("on");document.body.style.overflow="hidden";$("drClose").focus()}
 function closeDrawer(){$("drawer").classList.remove("on");document.body.style.overflow=""}
 document.addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(o){openProduct(o.dataset.open);return}
- const a=e.target.closest("[data-add]");if(a){addToCart(a.dataset.add,1);return}
+ const a=e.target.closest("[data-add]");if(a){addToCart(a.dataset.add);return}
  if(e.target.id==="pmodal"||e.target.closest("#pmClose")){closeModal();return}
  const th=e.target.closest("[data-th]");if(th){mimg=+th.dataset.th;drawModal();return}
  if(e.target.closest("#pmMain")){const p=P(mid);if(p&&p.imgs[mimg]){$("lbImg").src=p.imgs[mimg];$("lbImg").alt=p.name;$("lbCap").textContent=p.name;$("lb").classList.add("on")}return}
- if(e.target.closest("#mqm")){mq=Math.max(1,mq-1);drawModal();return}
- if(e.target.closest("#mqp")){mq=Math.min(20,mq+1);drawModal();return}
- if(e.target.closest("#madd")){addToCart(mid,mq);closeModal();return}
- const cq=e.target.closest("[data-cq]");if(cq){const k=cq.dataset.cq;cart[k]=Math.min(20,(cart[k]||0)+ +cq.dataset.d);saveCart();return}
- const rm=e.target.closest("[data-rm]");if(rm){delete cart[rm.dataset.rm];saveCart();return}
- if(e.target.closest("#cclear")){cart={};saveCart();return}
+ if(e.target.closest("#madd")){addToCart(mid);closeModal();return}
+ const dc=e.target.closest("[data-cart]");if(dc){closeModal();openDrawer();return}
+ const rm=e.target.closest("[data-rm]");if(rm){delete cart[rm.dataset.rm];saveCart();renderShop();return}
+ if(e.target.closest("#cclear")){cart={};saveCart();renderShop();return}
  if(e.target.closest("#cartfab")){openDrawer();return}
  if(e.target.closest("#drClose")){closeDrawer();return}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("lb").classList.contains("on"))return;closeModal();closeDrawer()}});
