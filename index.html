@@ -135,6 +135,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(13,13,14,.94);backdrop-f
 .gal2{padding:18px;display:flex;flex-direction:column;gap:10px}
 .gal2 .main{aspect-ratio:4/3;background:#fff;border-radius:14px;overflow:hidden;position:relative;border:0;padding:0;cursor:zoom-in}
 .gal2 .main img{width:100%;height:100%;object-fit:contain}
+.gal2 .main img[src*="-action"],.thumbs img[src*="-action"],.pimg img[src*="-action"]{object-fit:cover}
 .thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .thumbs button{aspect-ratio:4/3;background:#fff;border:2px solid transparent;border-radius:10px;overflow:hidden;padding:0;cursor:pointer}
 .thumbs button[aria-pressed=true]{border-color:var(--red)}
@@ -437,7 +438,7 @@ const PRODUCTS=[
   en:{d:"1/10 4WD ready-to-run rock crawler with an official Toyota FJ Cruiser body.",type:"Rock crawler, RTR",scale:"1/10",drive:"4WD",color:"Beige",inc:[]},
   ar:{d:"كراولر صخور 1/10 دفع رباعي جاهز للتشغيل، بهيكل تويوتا FJ كروزر الرسمي.",type:"كراولر صخور، جاهز للتشغيل RTR",scale:"1/10",drive:"رباعي 4WD",color:"بيج",inc:[]}},
  {id:"arrma-typhon-6s",brand:"ARRMA",price:2500,name:"Arrma Typhon 6S 1/8 BLX 4WD RTR V4",
-  imgs:["img/shop/typhon-1.jpg","img/shop/typhon-2.jpg","img/shop/typhon-3.jpg","img/shop/typhon-4.jpg"],
+  imgs:["img/shop/typhon-1.jpg","img/shop/typhon-2.jpg","img/shop/typhon-action.jpg","img/shop/typhon-4.jpg"],
   en:{d:"1/8 4WD brushless speed buggy, ready to run, with battery and charger included.",type:"Buggy, RTR",scale:"1/8",drive:"4WD",color:"Red/Black",inc:["HRB 14.8V 6000mAh battery","Charger"]},
   ar:{d:"باقي سرعة 1/8 دفع رباعي بمحرك براشلس، جاهز للتشغيل مع البطارية والشاحن.",type:"باقي، جاهز للتشغيل RTR",scale:"1/8",drive:"رباعي 4WD",color:"أحمر/أسود",inc:["بطارية HRB 14.8V 6000mAh","شاحن"]}},
  {id:"hpi-blitz-flux",brand:"HPI Racing",price:1700,name:"RTR Blitz Flux 1/10th Scale 2WD Electric Short Course Truck",
@@ -445,7 +446,7 @@ const PRODUCTS=[
   en:{d:"1/10 2WD electric short course truck, ready to run, with battery and charger included.",type:"Short course truck, RTR",scale:"1/10",drive:"2WD",color:"",inc:["HRB 11.1V 6000mAh battery","Charger"]},
   ar:{d:"شاحنة شورت كورس كهربائية 1/10 دفع ثنائي، جاهزة للتشغيل مع البطارية والشاحن.",type:"شاحنة شورت كورس، جاهزة للتشغيل RTR",scale:"1/10",drive:"ثنائي 2WD",color:"",inc:["بطارية HRB 11.1V 6000mAh","شاحن"]}},
  {id:"traxxas-erevo-v1",brand:"Traxxas",price:2800,name:"Traxxas E-Revo RTR 4WD Brushless Monster Truck 1/10 V1",
-  imgs:["img/shop/erevo-1.jpg","img/shop/erevo-2.jpg","img/shop/erevo-3.jpg","img/shop/erevo-4.jpg"],
+  imgs:["img/shop/erevo-1.jpg","img/shop/erevo-action.jpg","img/shop/erevo-3.jpg","img/shop/erevo-4.jpg"],
   en:{d:"1/10 4WD brushless monster truck, ready to run, with two batteries and a charger.",type:"Monster truck, RTR",scale:"1/10",drive:"4WD",color:"Blue",inc:["2 × 11.1V 6000mAh batteries","Charger"]},
   ar:{d:"مونستر تراك 1/10 دفع رباعي بمحرك براشلس، جاهز للتشغيل مع بطاريتين وشاحن.",type:"مونستر تراك، جاهز للتشغيل RTR",scale:"1/10",drive:"رباعي 4WD",color:"أزرق",inc:["بطاريتان 11.1V 6000mAh","شاحن"]}}
 ];
