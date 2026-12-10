@@ -100,6 +100,81 @@ header{position:sticky;top:0;z-index:20;background:rgba(13,13,14,.94);backdrop-f
 @media(max-width:600px){.heroLogo{width:130px;height:130px}}
 .badgeLogo{width:min(260px,70%);margin:0 auto;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))}
 .ph{color:var(--gold)}
+/* ---------- shop ---------- */
+.tile.shop{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;min-height:72px;background:linear-gradient(110deg,#e3122d,#8d0a1c);border-color:#e3122d}
+.tile.shop svg{stroke:#fff}.tile.shop small{color:#ffd6dc}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.pgrid{grid-template-columns:1fr}}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.prod:hover{border-color:#5a1420;transform:translateY(-2px)}
+.pimg{aspect-ratio:4/3;background:#fff;position:relative;display:grid;place-items:center;overflow:hidden;cursor:pointer;border:0;padding:0;width:100%}
+.pimg img{width:100%;height:100%;object-fit:contain}
+.noimg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(150deg,#1d1d21,#111113);color:var(--mute);font-size:14px;text-align:center;padding:16px}
+.noimg b{color:var(--ink);font:800 22px/1 var(--disp);letter-spacing:.04em}
+.brand{position:absolute;inset-block-start:10px;inset-inline-start:10px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#0d0d0e;color:#fff}
+.prod .in{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.prod h3{font:700 17px/1.4 var(--body);direction:ltr;text-align:start}
+[dir=rtl] .prod h3{text-align:right}
+.prod p{margin:0;color:#cfcfd2;font-size:14px}
+.price{font:800 24px/1 var(--disp);color:var(--ink);margin-top:auto;padding-top:6px}
+.price small{font:600 14px var(--body);color:var(--mute);margin-inline-start:4px}
+.pbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pbtn{min-height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px var(--body);cursor:pointer}
+.pbtn:hover{border-color:var(--ink)}
+.pbtn.red{background:var(--red);border-color:var(--red);color:#fff}.pbtn.red:hover{background:var(--red2)}
+.pbtn.wa{background:#1fa855;border-color:#1fa855;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.pbtn.wa:hover{background:#25d366}
+.pbtn:disabled{opacity:.4;cursor:default}
+.shopnote{margin-top:16px;font-size:14px;color:var(--mute)}
+/* modal + drawer */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.mbox{background:var(--panel);border:1px solid var(--line);border-radius:20px;width:min(980px,100%);max-height:92vh;overflow:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);position:relative}
+@media(max-width:760px){.mbox{grid-template-columns:1fr}}
+.mclose{position:absolute;inset-block-start:10px;inset-inline-end:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#0d0d0e;color:#fff;font-size:22px;cursor:pointer}
+.gal2{padding:18px;display:flex;flex-direction:column;gap:10px}
+.gal2 .main{aspect-ratio:4/3;background:#fff;border-radius:14px;overflow:hidden;position:relative;border:0;padding:0;cursor:zoom-in}
+.gal2 .main img{width:100%;height:100%;object-fit:contain}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.thumbs button{aspect-ratio:4/3;background:#fff;border:2px solid transparent;border-radius:10px;overflow:hidden;padding:0;cursor:pointer}
+.thumbs button[aria-pressed=true]{border-color:var(--red)}
+.thumbs img{width:100%;height:100%;object-fit:contain}
+.mdet{padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px}
+.mdet h3{font:800 22px/1.35 var(--body);direction:ltr;text-align:start;padding-inline-end:40px}
+[dir=rtl] .mdet h3{text-align:right}
+.specs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px;margin:0}
+.specs dt{color:var(--mute)}.specs dd{margin:0}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.qty button{width:44px;height:44px;border:0;background:#0d0d0e;color:#fff;font-size:20px;cursor:pointer}
+.qty output{min-width:44px;text-align:center;font-weight:700}
+.cartfab{position:fixed;z-index:40;inset-inline-end:18px;inset-block-end:22px;display:none;align-items:center;gap:10px;min-height:52px;padding:0 18px;border-radius:999px;border:0;background:var(--red);color:#fff;font:700 16px var(--body);box-shadow:0 12px 30px rgba(227,18,45,.4);cursor:pointer}
+.cartfab.on{display:inline-flex}
+.cartfab span{background:#fff;color:var(--red);border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;padding:0 6px}
+@media(max-width:860px){.cartfab{inset-block-end:calc(78px + env(safe-area-inset-bottom))}}
+.drawer{position:fixed;inset-block:0;inset-inline-end:0;z-index:70;width:min(440px,100%);background:var(--panel);border-inline-start:1px solid var(--line);transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column}
+[dir=rtl] .drawer{transform:translateX(-105%)}
+.drawer.on{transform:none!important}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+.dhead h3{font-size:24px;font-weight:800}
+.dlist{flex:1;overflow:auto;padding:12px 18px;display:grid;gap:12px;align-content:start}
+.citem{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.citem .ci{width:72px;height:56px;border-radius:10px;background:#fff;overflow:hidden;display:grid;place-items:center}
+.citem .ci img{width:100%;height:100%;object-fit:contain}
+.citem .ci i{font:800 11px var(--disp);color:#0d0d0e;font-style:normal}
+.citem b{display:block;font-size:14px;line-height:1.35;direction:ltr;text-align:start}
+[dir=rtl] .citem b{text-align:right}
+.crow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-size:14px}
+.crow .qty button{width:34px;height:34px;font-size:16px}.crow .qty output{min-width:30px}
+.rm{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font:500 13px var(--body);padding:6px 0}
+.dfoot{padding:16px 18px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:grid;gap:10px}
+.tot{display:flex;justify-content:space-between;font-size:15px;color:var(--mute)}
+.tot.big{font:800 22px var(--body);color:var(--ink)}
+.dempty{color:var(--mute);text-align:center;padding:40px 10px}
+.toast{position:fixed;z-index:80;inset-inline:0;inset-block-start:84px;margin:auto;width:max-content;max-width:90vw;padding:10px 18px;border-radius:999px;background:#1fa855;color:#fff;font-weight:700;opacity:0;transform:translateY(-10px);transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.drawer,.toast,.prod{transition:none}}
+
 .rnav{display:flex;gap:8px}
 .rnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center}
 .rnav button:hover{border-color:var(--ink)}
@@ -168,7 +243,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(13,13,14,.94);backdrop-f
 .shot img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .shot:hover img{transform:scale(1.04)}
 .shot span{position:absolute;inset-inline:0;inset-block-end:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;font:600 15px var(--body);text-align:start}
-.lb{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;place-items:center;z-index:50;padding:20px}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;place-items:center;z-index:90;padding:20px}
 .lb.on{display:grid}
 .lb figure{margin:0;max-width:min(900px,100%);display:flex;flex-direction:column;gap:10px}
 .lb img{max-height:82vh;width:auto;margin:0 auto;border-radius:12px}
@@ -240,6 +315,15 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
  </div>
 </section>
 
+<section class="band" id="shop">
+ <div class="wrap">
+  <div class="head"><div><p class="kick" data-t="shKick"></p><h2 data-t="shTitle"></h2><p data-t="shSub"></p></div></div>
+  <div class="pgrid" id="pgrid"></div>
+  <p class="shopnote" data-t="shNote"></p>
+ </div>
+</section>
+
+
 
 <section class="band" id="videos">
  <div class="wrap">
@@ -271,6 +355,11 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
 </main>
 
 <footer data-t="footC"></footer>
+
+<div class="modal" id="pmodal" role="dialog" aria-modal="true" aria-labelledby="pmTitle"><div class="mbox" id="pmbox"></div></div>
+<button class="cartfab" id="cartfab" type="button"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2"><path d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><b data-t="cartBtn"></b><span id="cartcount">0</span></button>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drTitle"><div class="dhead"><h3 id="drTitle" data-t="cartTitle"></h3><button class="mclose" style="position:static" id="drClose" type="button">×</button></div><div class="dlist" id="dlist"></div><div class="dfoot" id="dfoot"></div></aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true"><figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure><button class="x" id="lbX" type="button" aria-label="Close">×</button></div>
 
@@ -339,6 +428,30 @@ const PHOTOS=[
 ];
 /* ============================================================== */
 
+/* ===================== SHOP: EDIT PRODUCTS HERE =====================
+   price in SAR. imgs: up to 3 image URLs (first = main). Leave imgs:[] if no official photo yet.
+   The WhatsApp number used for orders is WA below. */
+const WA="966504185363";
+const PRODUCTS=[
+ {id:"hpi-venture-fj",brand:"HPI Racing",price:1700,name:"HPI VENTURE TOYOTA FJ CRUISER RTR",
+  imgs:["https://www.hpiracing.com/assets/images/cache/117165_us_3q_ie_1200_630.jpg","https://www.hpiracing.com/assets/images/kits/117165_x/ss_1.jpg","https://www.hpiracing.com/assets/images/kits/117165_x/ss_2.jpg"],
+  en:{d:"1/10 4WD ready-to-run rock crawler with an official Toyota FJ Cruiser body.",type:"Rock crawler, RTR",scale:"1/10",drive:"4WD",color:"Beige",inc:[]},
+  ar:{d:"كراولر صخور 1/10 دفع رباعي جاهز للتشغيل، بهيكل تويوتا FJ كروزر الرسمي.",type:"كراولر صخور، جاهز للتشغيل RTR",scale:"1/10",drive:"رباعي 4WD",color:"بيج",inc:[]}},
+ {id:"arrma-typhon-6s",brand:"ARRMA",price:2500,name:"Arrma Typhon 6S 1/8 BLX 4WD RTR V4",
+  imgs:[],
+  en:{d:"1/8 4WD brushless speed buggy, ready to run, with battery and charger included.",type:"Buggy, RTR",scale:"1/8",drive:"4WD",color:"Red/Black",inc:["HRB 14.8V 6000mAh battery","Charger"]},
+  ar:{d:"باقي سرعة 1/8 دفع رباعي بمحرك براشلس، جاهز للتشغيل مع البطارية والشاحن.",type:"باقي، جاهز للتشغيل RTR",scale:"1/8",drive:"رباعي 4WD",color:"أحمر/أسود",inc:["بطارية HRB 14.8V 6000mAh","شاحن"]}},
+ {id:"hpi-blitz-flux",brand:"HPI Racing",price:1700,name:"RTR Blitz Flux 1/10th Scale 2WD Electric Short Course Truck",
+  imgs:["https://www.hpiracing.com/assets/images/cache/109326_blitz_flux_pr_5_43p_1200_630.jpg","https://www.hpiracing.com/assets/images/kits/109326/blitz_flux_pr_2_43.jpg","https://www.hpiracing.com/assets/images/kits/105833/IMG_0538.jpg"],
+  en:{d:"1/10 2WD electric short course truck, ready to run, with battery and charger included.",type:"Short course truck, RTR",scale:"1/10",drive:"2WD",color:"",inc:["HRB 11.1V 6000mAh battery","Charger"]},
+  ar:{d:"شاحنة شورت كورس كهربائية 1/10 دفع ثنائي، جاهزة للتشغيل مع البطارية والشاحن.",type:"شاحنة شورت كورس، جاهزة للتشغيل RTR",scale:"1/10",drive:"ثنائي 2WD",color:"",inc:["بطارية HRB 11.1V 6000mAh","شاحن"]}},
+ {id:"traxxas-erevo-v1",brand:"Traxxas",price:2800,name:"Traxxas E-Revo RTR 4WD Brushless Monster Truck 1/10 V1",
+  imgs:[],
+  en:{d:"1/10 4WD brushless monster truck, ready to run, with two batteries and a charger.",type:"Monster truck, RTR",scale:"1/10",drive:"4WD",color:"Blue",inc:["2 × 11.1V 6000mAh batteries","Charger"]},
+  ar:{d:"مونستر تراك 1/10 دفع رباعي بمحرك براشلس، جاهز للتشغيل مع بطاريتين وشاحن.",type:"مونستر تراك، جاهز للتشغيل RTR",scale:"1/10",drive:"رباعي 4WD",color:"أزرق",inc:["بطاريتان 11.1V 6000mAh","شاحن"]}}
+];
+/* ==================================================================== */
+
 const IC={
 about:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
 events:'<path d="M6 21V4M6 4h11l-2 4 2 4H6"/>',
@@ -349,21 +462,25 @@ contact:'<path d="M4 5h16v12H8l-4 3z"/>',
 clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
 pin:'<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
 tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/>',
+shop:'<path d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/>',
 sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'};
 
 const T={
-en:{nav:["Home","About","Events","Activities","Videos","Gallery","Contact"],
+en:{nav:["Home","About","Events","Activities","Shop","Videos","Gallery","Contact"],
 heroKick:"Radio-controlled motorsport",heroTitle:"Passion in your hands.",
 heroLede:"RC Days is Saudi Arabia's RC community: championships, desert runs, drift, crawlers and monster trucks.",
 altBuggy:"RC buggy climbing the sand hill",altDrift:"RC drift car close-up",altCrawler:"Toyota Land Cruiser RC crawler among palm trees",
-tiles:{events:["Events","{n} upcoming"],activities:["Activities","{n} upcoming"],about:["About RC Days","Who we are"],videos:["Videos","Latest highlights"],gallery:["Gallery","Photos"],contact:["Contact","WhatsApp · socials"]},
+tiles:{shop:["Shop","RC cars · order via WhatsApp"],events:["Events","{n} upcoming"],activities:["Activities","{n} upcoming"],about:["About RC Days","Who we are"],videos:["Videos","Latest highlights"],gallery:["Gallery","Photos"],contact:["Contact","WhatsApp · socials"]},
 evKick:"Championships",evTitle:"Events",evSub:"The next event comes first; past events are below.",pastEv:"Past events",
 acKick:"Gatherings & trips",acTitle:"Activities",acSub:"The next activity comes first; past activities are below.",pastAc:"Past activities",
 demoNote:"Demo preview: items marked “Demo” are samples that show how upcoming dates will look. They are not real or announced RC Days events.",
 demoTag:"Demo — not real",nextTag:"Next up",fDate:"Date",fLoc:"Location",fClass:"Classes",
 today:"Today",tomorrow:"Tomorrow",inDays:n=>"In "+n+" days",
 emptyUp:"Follow our official channels for upcoming events and announcements.",
-follow:"Follow on Instagram",watch:"Watch on YouTube",watchVid:"Watch the video →",srcIg:"Original on Instagram →",wxLabel:"Weather",wxLoading:"loading…",wxSoon:"forecast appears about 2 weeks before",wxMore:"AccuWeather",wxC:["Sunny","Mostly sunny","Partly cloudy","Cloudy","Fog","Drizzle","Rain","Snow","Showers","Thunderstorm","Clear","Mostly clear"],followIg:"Follow us on Instagram →",followYt:"Follow us on YouTube →",srcYt:"Original on YouTube →",
+follow:"Follow on Instagram",watch:"Watch on YouTube",watchVid:"Watch the video →",srcIg:"Original on Instagram →",shKick:"RC Days Shop",shTitle:"Shop",shSub:"Ready-to-run RC cars. Add to your cart and send your order on WhatsApp.",shNote:"Prices in Saudi Riyals. Orders are confirmed with you on WhatsApp before payment and delivery.",
+sar:"SAR",details:"View details",add:"Add to cart",added:"Added to cart",qtyL:"Quantity",specsT:"Specifications",incT:"Included",fType:"Type",fScale:"Scale",fDrive:"Drive",fColor:"Color",fBrand:"Brand",
+noImg:"Official photos coming soon",cartBtn:"Cart",cartTitle:"Your cart",cartEmpty:"Your cart is empty.",each:"each",remove:"Remove",subtotal:"Subtotal",total:"Total",orderWa:"Order via WhatsApp",clear:"Empty cart",
+waHi:"Hello RC Days, I would like to order:",waTotal:"Total",waThanks:"Thank you!",wxLabel:"Weather",wxLoading:"loading…",wxSoon:"forecast appears about 2 weeks before",wxMore:"AccuWeather",wxC:["Sunny","Mostly sunny","Partly cloudy","Cloudy","Fog","Drizzle","Rain","Snow","Showers","Thunderstorm","Clear","Mostly clear"],followIg:"Follow us on Instagram →",followYt:"Follow us on YouTube →",srcYt:"Original on YouTube →",
 aboutKick:"About RC Days",aboutTitle:"Who we are",
 aboutP:"RC Days is a platform and community dedicated to radio-controlled sports in Saudi Arabia. It brings together enthusiasts of professional, high-performance RC cars, planes and boats, and gives them a space to connect, share experience, learn, compete and share the passion, through events and activities that enrich the experience and grow the community.",
 visionT:"Our vision",
@@ -372,18 +489,21 @@ vidKick:"Highlights",vidTitle:"Videos",vidAll:"All videos on YouTube →",
 galKick:"Gallery",galTitle:"Photos",galNote:"Swipe, then tap a photo to enlarge.",
 conKick:"Stay connected",conTitle:"Contact & follow us",
 footC:"© RC Days",langBtn:"العربية",close:"Close",prev:"Previous",next:"Next"},
-ar:{nav:["الرئيسية","عن ارسي دايز","الفعاليات","الأنشطة","الفيديوهات","الصور","تواصل معنا"],
+ar:{nav:["الرئيسية","عن ارسي دايز","الفعاليات","الأنشطة","المتجر","الفيديوهات","الصور","تواصل معنا"],
 heroKick:"رياضة السيارات اللاسلكية",heroTitle:"شغفك.. بين يديك",
 heroLede:"ارسي دايز مجتمع السيارات اللاسلكية في المملكة: بطولات، طلعات برية، درفت، كراولر، ومونستر.",
 altBuggy:"سيارة لاسلكية تصعد التل الرملي",altDrift:"لقطة قريبة لسيارة درفت لاسلكية",altCrawler:"كراولر تويوتا لاند كروزر لاسلكي بين النخيل",
-tiles:{events:["الفعاليات","{n} قادمة"],activities:["الأنشطة","{n} قادمة"],about:["عن ارسي دايز","من نحن"],videos:["الفيديوهات","أحدث اللقطات"],gallery:["الصور","معرض الصور"],contact:["تواصل معنا","واتساب · حساباتنا"]},
+tiles:{shop:["المتجر","سيارات RC · اطلب عبر واتساب"],events:["الفعاليات","{n} قادمة"],activities:["الأنشطة","{n} قادمة"],about:["عن ارسي دايز","من نحن"],videos:["الفيديوهات","أحدث اللقطات"],gallery:["الصور","معرض الصور"],contact:["تواصل معنا","واتساب · حساباتنا"]},
 evKick:"البطولات",evTitle:"الفعاليات",evSub:"الفعالية القادمة أولًا، وتحتها الفعاليات السابقة.",pastEv:"فعاليات سابقة",
 acKick:"تجمعات وطلعات",acTitle:"الأنشطة",acSub:"النشاط القادم أولًا، وتحته الأنشطة السابقة.",pastAc:"أنشطة سابقة",
 demoNote:"معاينة تجريبية: العناصر المعلّمة بـ«تجريبية» نماذج لتوضيح شكل المواعيد القادمة فقط، وليست فعاليات حقيقية أو معلنة من ارسي دايز.",
 demoTag:"تجريبية — ليست حقيقية",nextTag:"الأقرب",fDate:"التاريخ",fLoc:"الموقع",fClass:"الفئات",
 today:"اليوم",tomorrow:"غدًا",inDays:n=>n==2?"بعد يومين":"بعد "+n.toString()+(n<=10?" أيام":" يومًا"),
 emptyUp:"تابعوا حساباتنا لمعرفة آخر الفعاليات والإعلانات.",
-follow:"تابعنا على إنستقرام",watch:"شاهد على يوتيوب",watchVid:"شاهد الفيديو ←",srcIg:"الأصل على إنستقرام ←",wxLabel:"الطقس",wxLoading:"جارٍ التحميل…",wxSoon:"تظهر التوقعات قبل الموعد بأسبوعين تقريبًا",wxMore:"AccuWeather",wxC:["مشمس","مشمس غالبًا","غائم جزئيًا","غائم","ضباب","رذاذ","ممطر","ثلوج","زخات مطر","عاصفة رعدية","صافٍ","صافٍ غالبًا"],followIg:"تابعنا على إنستقرام ←",followYt:"تابعنا على يوتيوب ←",srcYt:"الأصل على يوتيوب ←",
+follow:"تابعنا على إنستقرام",watch:"شاهد على يوتيوب",watchVid:"شاهد الفيديو ←",srcIg:"الأصل على إنستقرام ←",shKick:"متجر RC Days",shTitle:"المتجر",shSub:"سيارات RC جاهزة للتشغيل. أضفها للسلة وأرسل طلبك عبر واتساب.",shNote:"الأسعار بالريال السعودي. نؤكد طلبك معك عبر واتساب قبل الدفع والتوصيل.",
+sar:"ر.س",details:"عرض التفاصيل",add:"أضف للسلة",added:"تمت الإضافة للسلة",qtyL:"الكمية",specsT:"المواصفات",incT:"يشمل",fType:"النوع",fScale:"المقياس",fDrive:"الدفع",fColor:"اللون",fBrand:"الشركة",
+noImg:"الصور الرسمية قريبًا",cartBtn:"السلة",cartTitle:"سلة المشتريات",cartEmpty:"السلة فارغة.",each:"للقطعة",remove:"حذف",subtotal:"المجموع الفرعي",total:"الإجمالي",orderWa:"اطلب عبر واتساب",clear:"تفريغ السلة",
+waHi:"مرحبًا RC Days، أرغب بطلب:",waTotal:"الإجمالي",waThanks:"شكرًا!",wxLabel:"الطقس",wxLoading:"جارٍ التحميل…",wxSoon:"تظهر التوقعات قبل الموعد بأسبوعين تقريبًا",wxMore:"AccuWeather",wxC:["مشمس","مشمس غالبًا","غائم جزئيًا","غائم","ضباب","رذاذ","ممطر","ثلوج","زخات مطر","عاصفة رعدية","صافٍ","صافٍ غالبًا"],followIg:"تابعنا على إنستقرام ←",followYt:"تابعنا على يوتيوب ←",srcYt:"الأصل على يوتيوب ←",
 aboutKick:"عن ارسي دايز",aboutTitle:"من نحن",
 aboutP:"RC Days منصة ومجتمع متخصص في عالم الرياضات اللاسلكية في المملكة العربية السعودية، تجمع عشاق السيارات والطائرات والقوارب اللاسلكية الاحترافية عالية الأداء، وتوفر لهم مساحة للتواصل وتبادل الخبرات والتعلّم والتنافس ومشاركة الشغف، من خلال الفعاليات والأنشطة التي تثري التجربة وتنمّي هذا المجتمع.",
 visionT:"رؤيتنا",
@@ -394,8 +514,8 @@ conKick:"ابقَ على تواصل",conTitle:"تواصل معنا وتابعن�
 footC:"© RC Days",langBtn:"English",close:"إغلاق",prev:"السابق",next:"التالي"}};
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const navIds=["home","about","events","activities","videos","gallery","contact"];
-const tileIds=["about","events","activities","videos","gallery","contact"];
+const navIds=["home","about","events","activities","shop","videos","gallery","contact"];
+const tileIds=["shop","about","events","activities","videos","gallery","contact"];
 const $=id=>document.getElementById(id);
 const ext='target="_blank" rel="noopener"';
 const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]||""}</svg>`;
@@ -453,10 +573,10 @@ function render(){
  $("nav").innerHTML=navIds.map((id,i)=>`<a href="#${id}" data-id="${id}">${esc(t.nav[i])}</a>`).join("");
  const ev=split(EVENTS),ac=split(ACTIVITIES),num=n=>L==="ar"?n.toString():n;
  const counts={events:ev.up.length,activities:ac.up.length};
- $("tiles").innerHTML=tileIds.map(id=>{const [h,s]=t.tiles[id];return `<a class="tile${counts[id]?" hot":""}" href="#${id}">${svg(id)}<b>${esc(h)}<small>${esc(s.replace("{n}",num(counts[id]||0)))}</small></b></a>`}).join("");
+ $("tiles").innerHTML=tileIds.map(id=>{const [h,s]=t.tiles[id];return `<a class="tile${id==="shop"?" shop":counts[id]?" hot":""}" href="#${id}">${svg(id)}<b>${esc(h)}<small>${esc(s.replace("{n}",num(counts[id]||0)))}</small></b></a>`}).join("");
  renderUp("evUp",ev.up);renderPast("evPast",ev.past,true);setTimeout(loadWx,0);
  renderUp("acUp",ac.up);renderPast("acPast",ac.past,false);
- renderVideos();renderGal();
+ renderVideos();renderGal();renderShop();renderCart();if(mid)drawModal();
  document.querySelectorAll(".rnav").forEach(nav=>{const [p,nx]=nav.querySelectorAll("button");p.setAttribute("aria-label",t.prev);nx.setAttribute("aria-label",t.next)});
  $("lbX").setAttribute("aria-label",t.close);
 }
@@ -475,6 +595,64 @@ function loadWx(){document.querySelectorAll(".wx").forEach(el=>{const t=T[L],ts=
   const temp=Math.round(H.temperature_2m[i]),num=L==="ar"?temp.toString():temp;
   out.innerHTML=`${esc(t.wxLabel)}: <bdi dir="ltr">${esc(num)}°</bdi> ${esc(t.wxC[wxIdx(H.weather_code[i],H.is_day[i]===1)])}`+acc})
  .catch(()=>{el.style.display="none"})})}
+
+/* ---------- shop logic ---------- */
+let cart={};try{cart=JSON.parse(localStorage.getItem("rcdays-cart")||"{}")||{}}catch(e){cart={}}
+const P=id=>PRODUCTS.find(p=>p.id===id);
+const money=n=>n.toLocaleString("en-US")+" "+T[L].sar;
+const saveCart=()=>{for(const k in cart)if(!P(k)||cart[k]<1)delete cart[k];try{localStorage.setItem("rcdays-cart",JSON.stringify(cart))}catch(e){}renderCart()};
+const imgOrNo=(p,src,cls)=>src?`<img src="${esc(src)}" alt="${esc(p.name)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'noimg',innerHTML:'<b>${esc(p.brand)}</b>'}))">`:`<div class="noimg"><b>${esc(p.brand)}</b><span>${esc(T[L].noImg)}</span></div>`;
+function renderShop(){const t=T[L];
+ $("pgrid").innerHTML=PRODUCTS.map(p=>{const x=p[L];return `<article class="prod"><button class="pimg" type="button" data-open="${p.id}" aria-label="${esc(t.details)}: ${esc(p.name)}">${imgOrNo(p,p.imgs[0])}<span class="brand">${esc(p.brand)}</span></button>
+ <div class="in"><h3>${esc(p.name)}</h3><p>${esc(x.d)}</p><div class="price">${esc(p.price.toLocaleString("en-US"))}<small>${esc(t.sar)}</small></div>
+ <div class="pbtns"><button class="pbtn" type="button" data-open="${p.id}">${esc(t.details)}</button><button class="pbtn red" type="button" data-add="${p.id}">${esc(t.add)}</button></div></div></article>`}).join("")}
+let mq=1,mimg=0,mid=null;
+function openProduct(id){mid=id;mq=1;mimg=0;drawModal();$("pmodal").classList.add("on");document.body.style.overflow="hidden";setTimeout(()=>$("pmClose")&&$("pmClose").focus(),0)}
+function drawModal(){const p=P(mid),x=p[L],t=T[L];if(!p)return;
+ const specs=[[t.fBrand,p.brand],[t.fType,x.type],[t.fScale,x.scale],[t.fDrive,x.drive],[t.fColor,x.color]].filter(r=>r[1]);
+ $("pmbox").innerHTML=`<button class="mclose" id="pmClose" type="button" aria-label="${esc(t.close)}">×</button>
+ <div class="gal2"><button class="main" type="button" id="pmMain" ${p.imgs.length?"":"disabled"}>${imgOrNo(p,p.imgs[mimg])}</button>
+ ${p.imgs.length>1?`<div class="thumbs">${p.imgs.map((s,i)=>`<button type="button" data-th="${i}" aria-pressed="${i===mimg}">${imgOrNo(p,s)}</button>`).join("")}</div>`:""}</div>
+ <div class="mdet"><span class="tag" style="align-self:flex-start">${esc(p.brand)}</span><h3 id="pmTitle">${esc(p.name)}</h3><p style="margin:0;color:#cfcfd2">${esc(x.d)}</p>
+ <div class="price" style="margin:0">${esc(p.price.toLocaleString("en-US"))}<small>${esc(t.sar)}</small></div>
+ <div><h4 style="margin:0 0 6px;font-size:16px">${esc(t.specsT)}</h4><dl class="specs">${specs.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl></div>
+ ${x.inc.length?`<div><h4 style="margin:0 0 6px;font-size:16px">${esc(t.incT)}</h4><ul style="margin:0;padding-inline-start:20px">${x.inc.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>`:""}
+ <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span>${esc(t.qtyL)}</span><div class="qty"><button type="button" id="mqm" aria-label="-">−</button><output id="mqv">${mq}</output><button type="button" id="mqp" aria-label="+">+</button></div></div>
+ <button class="pbtn red" type="button" id="madd" style="min-height:50px">${esc(t.add)} · ${esc(money(p.price*mq))}</button></div>`}
+function closeModal(){$("pmodal").classList.remove("on");document.body.style.overflow="";mid=null}
+function addToCart(id,q){cart[id]=(cart[id]||0)+q;saveCart();toast(T[L].added)}
+let tt;function toast(s){const e=$("toast");e.textContent=s;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),1800)}
+function cartTotals(){let n=0,sum=0;for(const k in cart){const p=P(k);if(p){n+=cart[k];sum+=cart[k]*p.price}}return{n,sum}}
+function renderCart(){const t=T[L],{n,sum}=cartTotals();
+ $("cartcount").textContent=n;$("cartfab").classList.toggle("on",n>0);
+ const ids=Object.keys(cart).filter(P);
+ $("dlist").innerHTML=ids.length?ids.map(k=>{const p=P(k),q=cart[k];return `<div class="citem"><div class="ci">${p.imgs[0]?`<img src="${esc(p.imgs[0])}" alt="">`:`<i>${esc(p.brand)}</i>`}</div><div><b>${esc(p.name)}</b>
+ <div class="crow"><span class="mute">${esc(money(p.price))} ${esc(t.each)}</span><div class="qty"><button type="button" data-cq="${k}" data-d="-1" aria-label="-">−</button><output>${q}</output><button type="button" data-cq="${k}" data-d="1" aria-label="+">+</button></div></div>
+ <div class="crow"><button class="rm" type="button" data-rm="${k}">${esc(t.remove)}</button><b style="direction:ltr">${esc(money(p.price*q))}</b></div></div></div>`}).join(""):`<p class="dempty">${esc(t.cartEmpty)}</p>`;
+ $("dfoot").innerHTML=ids.length?`<div class="tot"><span>${esc(t.subtotal)}</span><span>${esc(money(sum))}</span></div><div class="tot big"><span>${esc(t.total)}</span><span>${esc(money(sum))}</span></div>
+ <a class="pbtn wa" style="min-height:52px" href="${waLink()}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.9 12.3c-.3-.1-1.6-.8-1.8-.9-.3-.1-.4-.1-.6.1l-.8 1c-.2.2-.3.2-.6.1a7 7 0 0 1-3.4-3c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5 5 0 0 0 1.1 2.7 12 12 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.6-.6 1.8-1.3.2-.6.2-1.1.2-1.3-.1 0-.3-.1-.6-.2z"/></svg>${esc(t.orderWa)}</a>
+ <button class="rm" type="button" id="cclear" style="justify-self:center">${esc(t.clear)}</button>`:""}
+function waText(){const t=T[L];let s=t.waHi+"\n\n",i=0,sum=0;
+ for(const k in cart){const p=P(k);if(!p)continue;const q=cart[k];i++;sum+=q*p.price;
+  s+=`${i}) ${p.name}\n   ${t.qtyL}: ${q} × ${money(p.price)} = ${money(q*p.price)}\n`}
+ return s+`\n${t.waTotal}: ${money(sum)}\n\n${t.waThanks}`}
+const waLink=()=>"https://wa.me/"+WA+"?text="+encodeURIComponent(waText());
+function openDrawer(){renderCart();$("drawer").classList.add("on");document.body.style.overflow="hidden";$("drClose").focus()}
+function closeDrawer(){$("drawer").classList.remove("on");document.body.style.overflow=""}
+document.addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(o){openProduct(o.dataset.open);return}
+ const a=e.target.closest("[data-add]");if(a){addToCart(a.dataset.add,1);return}
+ if(e.target.id==="pmodal"||e.target.closest("#pmClose")){closeModal();return}
+ const th=e.target.closest("[data-th]");if(th){mimg=+th.dataset.th;drawModal();return}
+ if(e.target.closest("#pmMain")){const p=P(mid);if(p&&p.imgs[mimg]){$("lbImg").src=p.imgs[mimg];$("lbImg").alt=p.name;$("lbCap").textContent=p.name;$("lb").classList.add("on")}return}
+ if(e.target.closest("#mqm")){mq=Math.max(1,mq-1);drawModal();return}
+ if(e.target.closest("#mqp")){mq=Math.min(20,mq+1);drawModal();return}
+ if(e.target.closest("#madd")){addToCart(mid,mq);closeModal();return}
+ const cq=e.target.closest("[data-cq]");if(cq){const k=cq.dataset.cq;cart[k]=Math.min(20,(cart[k]||0)+ +cq.dataset.d);saveCart();return}
+ const rm=e.target.closest("[data-rm]");if(rm){delete cart[rm.dataset.rm];saveCart();return}
+ if(e.target.closest("#cclear")){cart={};saveCart();return}
+ if(e.target.closest("#cartfab")){openDrawer();return}
+ if(e.target.closest("#drClose")){closeDrawer();return}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("lb").classList.contains("on"))return;closeModal();closeDrawer()}});
 function setLang(n){const y=window.scrollY;L=n;try{sessionStorage.setItem("rcdays-lang",n)}catch(e){}render();window.scrollTo(0,y)}
 $("lang").addEventListener("click",()=>setLang(L==="en"?"ar":"en"));
 $("gal").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const p=PHOTOS[+b.dataset.i];
