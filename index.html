@@ -544,7 +544,8 @@ const fmt=(t,o)=>new Intl.DateTimeFormat(L==="ar"?"ar-SA-u-ca-gregory-nu-latn":"
 const countdown=t=>{const tt=T[L],dd=dayDiff(t);return dd<=0?tt.today:dd===1?tt.tomorrow:tt.inDays(dd)};
 
 function renderUp(id,list){const t=T[L];
- if(!list.length){$(id).innerHTML=`<div class="empty"><p>${esc(t.emptyUp)}</p><div class="ctas"><a class="btn red" href="https://www.instagram.com/rc_days" ${ext}>${esc(t.follow)}</a><a class="btn ghost" href="https://www.youtube.com/@RC_days" ${ext}>${esc(t.watch)}</a></div></div>`;return}
+ {const sp=$(id).closest("section").querySelector('[data-t="evSub"],[data-t="acSub"]');if(sp)sp.style.display=list.length?"":"none";}
+ if(!list.length){$(id).innerHTML="";return}
  const [f,...rest]=list,x=f[L];
  const note=list.some(e=>e.demo)?`<div class="demoNote" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20zM12 10v4M12 17v.5"/></svg><span>${esc(t.demoNote)}</span></div>`:"";
  const tags=e=>`<div class="tags">${e===f?`<span class="tag next">${esc(t.nextTag)}</span>`:""}${e.demo?`<span class="tag demo">${esc(t.demoTag)}</span>`:""}</div>`;
@@ -555,7 +556,7 @@ function renderUp(id,list){const t=T[L];
 
 function renderPast(id,list,isEvent){const t=T[L];
  $(id).innerHTML=list.map(e=>{const x=e[L],isYt=e.link&&e.link.includes("youtube");
-  return `<article class="card${e.poster?" poster":""}"><div class="pic"><img src="${typeof e.poster==="string"?e.poster:e.img}" alt="${esc(x.t)}" loading="lazy">${!isEvent?`<span class="play"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span>`:""}</div><div class="in"><h3>${esc(x.t)}</h3>
+  return `<article class="card${e.poster?" poster":""}"><div class="pic"><img src="${typeof e.poster==="string"?e.poster:e.img}" alt="${esc(x.t)}" loading="lazy">${!isEvent&&isYt?`<span class="play"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span>`:""}</div><div class="in"><h3>${esc(x.t)}</h3>
   ${x.when||x.loc?`<dl class="facts">${x.when?`<dt>${esc(t.fDate)}</dt><dd>${esc(x.when)}</dd>`:""}${x.loc?`<dt>${esc(t.fLoc)}</dt><dd>${esc(x.loc)}</dd>`:""}${x.classes?`<dt>${esc(t.fClass)}</dt><dd>${esc(x.classes)}</dd>`:""}</dl>`:""}
   <p>${esc(x.d)}</p><a class="go" href="https://www.youtube.com/@RC_days" ${ext}>${esc(t.followYt)}</a></div></article>`}).join("");
  resetRail(id)}
