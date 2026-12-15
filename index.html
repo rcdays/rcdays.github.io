@@ -212,6 +212,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(13,13,14,.94);backdrop-f
 .feat .partners{font-size:13px;color:var(--mute)}
 .maplink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px;text-decoration-thickness:2px}
 .maplink:hover{color:var(--red2)}
+.ppnote{margin:0;padding:10px 14px;border-radius:12px;background:#2a2100;border:1px solid #5c4a10;color:var(--gold);font-weight:700;font-size:16px}
 .wx{font-weight:600}.wx svg{stroke:#ffb020!important}.wx .acc{font-weight:400;font-size:.85em;color:var(--mute);margin-inline-start:8px;text-decoration:underline;text-underline-offset:3px}
 .maplink::after{content:" ↗";color:var(--red2);font-size:.85em}
 .feat .in{padding:clamp(16px,2.2vw,24px);display:flex;flex-direction:column;gap:8px}
@@ -386,7 +387,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
    date:"" = past item with no confirmed date (shown after dated ones; order sets their order).
    demo:true = preview-only sample. DELETE ALL DEMO ITEMS before announcing real ones. */
 const EVENTS=[
- {date:"2026-12-18T16:00",until:"2026-12-19T23:59",lat:24.70,lon:46.57,wxq:"Riyadh",img:"img/skyline-misk-grid.jpg",poster:"img/poster-skyline-misk.jpg",link:"https://www.instagram.com/rc_days",
+ {postponed:true,date:"2026-12-18T16:00",until:"2026-12-19T23:59",lat:24.70,lon:46.57,wxq:"Riyadh",img:"img/skyline-misk-grid.jpg",poster:"img/poster-skyline-misk.jpg",link:"https://www.instagram.com/rc_days",
   en:{t:"SKYLINE × MISK RC Experience",range:"18–19 December",time:"4:00 PM – midnight, both days",loc:"Al Malfa Hall, Skyline Misk, Irqah, west Riyadh",classes:"Crawler · Drift · First drive · Carpet jumps",when:"18–19 Dec 2026, 4:00 PM – midnight",
    d:"Four experiences, one thrill: crawler rock challenges, drift, first-drive sessions for beginners and indoor carpet jumps, plus RC clubs, hobby shops, food and coffee.",
    partners:"With Saudi IMAC, RC Car Sports Club, Hawaya RC and First Car RC Hobby"},
@@ -494,7 +495,7 @@ emptyUp:"Follow our official channels for upcoming events and announcements.",
 follow:"Follow on Instagram",watch:"Watch on YouTube",watchVid:"Watch the video →",srcIg:"Original on Instagram →",shKick:"RC Days Shop",shTitle:"Shop",shSub:"Ready-to-run RC cars. Add to your cart and send your order on WhatsApp.",shNote:"Prices in Saudi Riyals. Orders are confirmed with you on WhatsApp before payment and delivery.",
 sar:"SAR",details:"View details",add:"Add to cart",added:"Added to cart",inCart:"In cart ✓",oneUnit:"One unit available",qtyL:"Quantity",specsT:"Specifications",incT:"Included",fType:"Type",fScale:"Scale",fDrive:"Drive",fColor:"Color",fBrand:"Brand",
 noImg:"Official photos coming soon",cartBtn:"Cart",cartTitle:"Your cart",cartEmpty:"Your cart is empty.",each:"each",remove:"Remove",subtotal:"Subtotal",total:"Total",orderWa:"Order via WhatsApp",clear:"Empty cart",
-waHi:"Hello RC Days, I would like to order:",back:"Back",waTotal:"Total",waThanks:"Thank you!",wxLabel:"Weather",wxLoading:"loading…",wxSoon:"forecast appears about 2 weeks before",wxMore:"AccuWeather",wxC:["Sunny","Mostly sunny","Partly cloudy","Cloudy","Fog","Drizzle","Rain","Snow","Showers","Thunderstorm","Clear","Mostly clear"],followIg:"Follow us on Instagram →",followYt:"Follow us on YouTube →",srcYt:"Original on YouTube →",
+waHi:"Hello RC Days, I would like to order:",ppTag:"Postponed",ppText:"Postponed to a later date, to be announced.",back:"Back",waTotal:"Total",waThanks:"Thank you!",wxLabel:"Weather",wxLoading:"loading…",wxSoon:"forecast appears about 2 weeks before",wxMore:"AccuWeather",wxC:["Sunny","Mostly sunny","Partly cloudy","Cloudy","Fog","Drizzle","Rain","Snow","Showers","Thunderstorm","Clear","Mostly clear"],followIg:"Follow us on Instagram →",followYt:"Follow us on YouTube →",srcYt:"Original on YouTube →",
 aboutKick:"About RC Days",aboutTitle:"Who we are",
 aboutP:"RC Days is a platform and community dedicated to radio-controlled sports in Saudi Arabia. It brings together enthusiasts of professional, high-performance RC cars, planes and boats, and gives them a space to connect, share experience, learn, compete and share the passion, through events and activities that enrich the experience and grow the community.",
 visionT:"Our vision",
@@ -517,7 +518,7 @@ emptyUp:"تابعوا حساباتنا لمعرفة آخر الفعاليات و
 follow:"تابعنا على إنستقرام",watch:"شاهد على يوتيوب",watchVid:"شاهد الفيديو ←",srcIg:"الأصل على إنستقرام ←",shKick:"متجر RC Days",shTitle:"المتجر",shSub:"سيارات RC جاهزة للتشغيل. أضفها للسلة وأرسل طلبك عبر واتساب.",shNote:"الأسعار بالريال السعودي. نؤكد طلبك معك عبر واتساب قبل الدفع والتوصيل.",
 sar:"ر.س",details:"عرض التفاصيل",add:"أضف للسلة",added:"تمت الإضافة للسلة",inCart:"في السلة ✓",oneUnit:"متوفر قطعة واحدة",qtyL:"الكمية",specsT:"المواصفات",incT:"يشمل",fType:"النوع",fScale:"المقياس",fDrive:"الدفع",fColor:"اللون",fBrand:"الشركة",
 noImg:"الصور الرسمية قريبًا",cartBtn:"السلة",cartTitle:"سلة المشتريات",cartEmpty:"السلة فارغة.",each:"للقطعة",remove:"حذف",subtotal:"المجموع الفرعي",total:"الإجمالي",orderWa:"اطلب عبر واتساب",clear:"تفريغ السلة",
-waHi:"مرحبًا RC Days، أرغب بطلب:",back:"رجوع",waTotal:"الإجمالي",waThanks:"شكرًا!",wxLabel:"الطقس",wxLoading:"جارٍ التحميل…",wxSoon:"تظهر التوقعات قبل الموعد بأسبوعين تقريبًا",wxMore:"AccuWeather",wxC:["مشمس","مشمس غالبًا","غائم جزئيًا","غائم","ضباب","رذاذ","ممطر","ثلوج","زخات مطر","عاصفة رعدية","صافٍ","صافٍ غالبًا"],followIg:"تابعنا على إنستقرام ←",followYt:"تابعنا على يوتيوب ←",srcYt:"الأصل على يوتيوب ←",
+waHi:"مرحبًا RC Days، أرغب بطلب:",ppTag:"مؤجلة",ppText:"تم التأجيل إلى وقت لاحق، سيتم الإعلان عنه فيما بعد.",back:"رجوع",waTotal:"الإجمالي",waThanks:"شكرًا!",wxLabel:"الطقس",wxLoading:"جارٍ التحميل…",wxSoon:"تظهر التوقعات قبل الموعد بأسبوعين تقريبًا",wxMore:"AccuWeather",wxC:["مشمس","مشمس غالبًا","غائم جزئيًا","غائم","ضباب","رذاذ","ممطر","ثلوج","زخات مطر","عاصفة رعدية","صافٍ","صافٍ غالبًا"],followIg:"تابعنا على إنستقرام ←",followYt:"تابعنا على يوتيوب ←",srcYt:"الأصل على يوتيوب ←",
 aboutKick:"عن ارسي دايز",aboutTitle:"من نحن",
 aboutP:"RC Days منصة ومجتمع متخصص في عالم الرياضات اللاسلكية في المملكة العربية السعودية، تجمع عشاق السيارات والطائرات والقوارب اللاسلكية الاحترافية عالية الأداء، وتوفر لهم مساحة للتواصل وتبادل الخبرات والتعلّم والتنافس ومشاركة الشغف، من خلال الفعاليات والأنشطة التي تثري التجربة وتنمّي هذا المجتمع.",
 visionT:"رؤيتنا",
@@ -537,8 +538,8 @@ let L="ar";
 try{const s=sessionStorage.getItem("rcdays-lang");if(s==="ar"||s==="en")L=s}catch(e){}
 
 const ts=e=>e.date?Date.parse(e.date+":00+03:00"):NaN;
-const split=list=>{const now=Date.now(),up=[],past=[];list.forEach(e=>{const t=ts(e),u=e.until?Date.parse(e.until+":00+03:00"):t+6*3600e3;(!isNaN(t)&&u>=now?up:past).push({...e,ts:t})});
- up.sort((a,b)=>a.ts-b.ts);past.sort((a,b)=>(isNaN(b.ts)?-1:b.ts)-(isNaN(a.ts)?-1:a.ts)||(a.order||0)-(b.order||0));return{up,past}};
+const split=list=>{const now=Date.now(),up=[],past=[];list.forEach(e=>{const t=ts(e),u=e.until?Date.parse(e.until+":00+03:00"):t+6*3600e3;(e.postponed||(!isNaN(t)&&u>=now)?up:past).push({...e,ts:t})});
+ up.sort((a,b)=>(a.postponed?1:0)-(b.postponed?1:0)||a.ts-b.ts);past.sort((a,b)=>(isNaN(b.ts)?-1:b.ts)-(isNaN(a.ts)?-1:a.ts)||(a.order||0)-(b.order||0));return{up,past}};
 const dayDiff=t=>{const d=new Date(t+3*3600e3),n=new Date(Date.now()+3*3600e3);return Math.round((Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()))/864e5)};
 const fmt=(t,o)=>new Intl.DateTimeFormat(L==="ar"?"ar-SA-u-ca-gregory-nu-latn":"en-GB",{timeZone:"Asia/Riyadh",...o}).format(t);
 const countdown=t=>{const tt=T[L],dd=dayDiff(t);return dd<=0?tt.today:dd===1?tt.tomorrow:tt.inDays(dd)};
@@ -548,11 +549,11 @@ function renderUp(id,list){const t=T[L];
  if(!list.length){$(id).innerHTML="";return}
  const [f,...rest]=list,x=f[L];
  const note=list.some(e=>e.demo)?`<div class="demoNote" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20zM12 10v4M12 17v.5"/></svg><span>${esc(t.demoNote)}</span></div>`:"";
- const tags=e=>`<div class="tags">${e===f?`<span class="tag next">${esc(t.nextTag)}</span>`:""}${e.demo?`<span class="tag demo">${esc(t.demoTag)}</span>`:""}</div>`;
- const when=(x,e)=>`<div class="when"><span>${svg("clock")}${esc(x.time||"")}</span><span>${svg("pin")}${e&&e.map?`<a class="maplink" href="${esc(e.map)}" ${ext}>${esc(x.loc||"")}</a>`:esc(x.loc||"")}</span>${x.classes?`<span class="mute">${svg("tag")}${esc(x.classes)}</span>`:""}${e&&e.lat!=null?`<span class="wx" data-lat="${e.lat}" data-lon="${e.lon}" data-ts="${e.ts}" data-q="${esc(e.wxq||"")}">${svg("sun")}<span class="wxt">${esc(t.wxLabel)}: ${esc(t.wxLoading)}</span></span>`:""}</div>`;
+ const tags=e=>`<div class="tags">${e===f&&!e.postponed?`<span class="tag next">${esc(t.nextTag)}</span>`:""}${e.demo?`<span class="tag demo">${esc(t.demoTag)}</span>`:""}${e.postponed?`<span class="tag demo">${esc(t.ppTag)}</span>`:""}</div>`;
+ const when=(x,e)=>`<div class="when">${e&&e.postponed?"":`<span>${svg("clock")}${esc(x.time||"")}</span>`}<span>${svg("pin")}${e&&e.map?`<a class="maplink" href="${esc(e.map)}" ${ext}>${esc(x.loc||"")}</a>`:esc(x.loc||"")}</span>${x.classes?`<span class="mute">${svg("tag")}${esc(x.classes)}</span>`:""}${e&&e.lat!=null&&!e.postponed?`<span class="wx" data-lat="${e.lat}" data-lon="${e.lon}" data-ts="${e.ts}" data-q="${esc(e.wxq||"")}">${svg("sun")}<span class="wxt">${esc(t.wxLabel)}: ${esc(t.wxLoading)}</span></span>`:""}</div>`;
  $(id).innerHTML=note+`<article class="feat"><div class="pic"><img src="${f.img}" alt="${esc(x.t)}"></div><div class="in">${tags(f)}<h3>${esc(x.t)}</h3><p class="mute" style="margin:0">${esc(x.d)}</p>${when(x,f)}
-  ${x.partners?`<p class="partners" style="margin:0">${esc(x.partners)}</p>`:""}<div class="big"><div class="d">${esc(x.range||fmt(f.ts,{day:"numeric",month:"long"}))}<small>${esc(fmt(f.ts,{weekday:"long",year:"numeric"}))}</small></div><span class="cd">${esc(countdown(f.ts))}</span><a class="go" style="margin:0;padding:0;align-self:center" href="https://www.instagram.com/rc_days" ${ext}>${esc(t.followIg)}</a></div></div></article>`
-  +(rest.length?`<div class="rows">${rest.map(e=>{const y=e[L];return `<article class="row"><div class="date"><small>${esc(fmt(e.ts,{weekday:"short"}))}</small><b>${esc(fmt(e.ts,{day:"numeric"}))}</b><small>${esc(fmt(e.ts,{month:"short",year:"numeric"}))}</small></div><div>${tags(e)}<h3 style="margin-top:4px">${esc(y.t)}</h3><p class="meta" style="margin:2px 0 0">${esc(y.d)}</p></div>${when(y,e)}<span class="cdt">${esc(countdown(e.ts))}</span></article>`}).join("")}</div>`:"")}
+  ${x.partners?`<p class="partners" style="margin:0">${esc(x.partners)}</p>`:""}<div class="big">${f.postponed?`<p class="ppnote">${esc(t.ppText)}</p>`:`<div class="d">${esc(x.range||fmt(f.ts,{day:"numeric",month:"long"}))}<small>${esc(fmt(f.ts,{weekday:"long",year:"numeric"}))}</small></div><span class="cd">${esc(countdown(f.ts))}</span>`}<a class="go" style="margin:0;padding:0;align-self:center" href="https://www.instagram.com/rc_days" ${ext}>${esc(t.followIg)}</a></div></div></article>`
+  +(rest.length?`<div class="rows">${rest.map(e=>{const y=e[L];return `<article class="row"><div class="date">${e.postponed?`<b>—</b>`:`<small>${esc(fmt(e.ts,{weekday:"short"}))}</small><b>${esc(fmt(e.ts,{day:"numeric"}))}</b><small>${esc(fmt(e.ts,{month:"short",year:"numeric"}))}</small>`}</div><div>${tags(e)}<h3 style="margin-top:4px">${esc(y.t)}</h3><p class="meta" style="margin:2px 0 0">${esc(y.d)}</p></div>${when(y,e)}<span class="cdt">${esc(e.postponed?t.ppTag:countdown(e.ts))}</span></article>`}).join("")}</div>`:"")}
 
 function renderPast(id,list,isEvent){const t=T[L];
  $(id).innerHTML=list.map(e=>{const x=e[L],isYt=e.link&&e.link.includes("youtube");
