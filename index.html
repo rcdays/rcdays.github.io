@@ -206,8 +206,8 @@ header{position:sticky;top:0;z-index:20;background:rgba(13,13,14,.94);backdrop-f
 .facts dt{color:var(--mute)}.facts dd{margin:0}
 .demoNote{display:flex;gap:10px;align-items:flex-start;padding:12px 16px;border-radius:12px;background:#2a2100;border:1px solid #5c4a10;color:var(--gold);font-size:15px;margin-bottom:14px}
 .demoNote svg{flex:none;width:20px;height:20px;margin-top:3px;stroke:currentColor;fill:none;stroke-width:2}
-.feat{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);border-radius:18px;overflow:hidden;border:1px solid var(--red);background:linear-gradient(120deg,#2b0a10 0%,var(--card) 60%);box-shadow:0 20px 60px rgba(227,18,45,.12)}
-.feat .pic{position:relative;min-height:220px;background:#1d1d21}
+.feat{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);align-items:center;border-radius:18px;overflow:hidden;border:1px solid var(--red);background:linear-gradient(120deg,#2b0a10 0%,var(--card) 60%);box-shadow:0 20px 60px rgba(227,18,45,.12)}
+.feat .pic{position:relative;min-height:0;width:100%;aspect-ratio:8/5;background:#1d1d21;align-self:center}
 .feat .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .feat .partners{font-size:13px;color:var(--mute)}
 .maplink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px;text-decoration-thickness:2px}
@@ -222,7 +222,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(13,13,14,.94);backdrop-f
 .big .d{font:800 clamp(28px,3.4vw,38px)/.95 var(--disp)}
 .big .d small{display:block;font:600 13px var(--body);color:#ffd6dc;margin-top:4px}
 .big .cd{padding:8px 14px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:15px;white-space:nowrap}
-@media(max-width:760px){.feat{grid-template-columns:1fr}.feat .pic{min-height:0;height:200px}}
+@media(max-width:760px){.feat{grid-template-columns:1fr}.feat .pic{min-height:0;height:auto;aspect-ratio:8/5}}
 .when span{display:flex;gap:8px;align-items:center}
 .when svg{flex:none;width:16px;height:16px;stroke:var(--mute);fill:none;stroke-width:2}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
@@ -405,10 +405,10 @@ const EVENTS=[
   ar:{t:"مونستر جام فري ستايل الكهربائي",when:"الجمعة 31 يوليو 2026، 6 م – 12 ص",loc:"حديقة الديم، المونسية",classes:"كهربائية مفتوحة (بدون قيود للحجم)",d:"استعراض حر لسيارات المونستر الكهربائية، دقيقة لكل متسابق."}}
 ];
 const ACTIVITIES=[
- {date:"2027-01-01T14:00",lat:24.43,lon:46.18,wxq:"Al Muzahimiyah",img:"img/p-sand-hill-buggy.jpg",link:"https://www.instagram.com/rc_days",map:"https://maps.app.goo.gl/JRbmkrRrnaQHYbvk7",
+ {date:"2027-01-01T14:00",lat:24.43,lon:46.18,wxq:"Al Muzahimiyah",img:"img/kharrarah-gathering.jpg",link:"https://www.instagram.com/rc_days",map:"https://maps.app.goo.gl/JRbmkrRrnaQHYbvk7",
   en:{t:"Friday gathering at Rawdat Al-Kharrarah",time:"2:00 PM",loc:"Rawdat Al-Kharrarah, west of Riyadh",d:"An RC Days desert gathering at Rawdat Al-Kharrarah."},
   ar:{t:"تجمّع الجمعة في روضة الخرارة",time:"2:00 ظهرًا",loc:"روضة الخرارة، غرب مدينة الرياض",d:"تجمّع ارسي دايز البري في روضة الخرارة."}},
- {date:"2026-12-11T14:00",lat:24.43,lon:46.18,wxq:"Al Muzahimiyah",img:"img/p-sand-hill-buggy.jpg",link:"https://www.instagram.com/rc_days",map:"https://maps.app.goo.gl/JRbmkrRrnaQHYbvk7",
+ {date:"2026-12-11T14:00",lat:24.43,lon:46.18,wxq:"Al Muzahimiyah",img:"img/kharrarah-gathering.jpg",link:"https://www.instagram.com/rc_days",map:"https://maps.app.goo.gl/JRbmkrRrnaQHYbvk7",
   en:{t:"Friday gathering at Rawdat Al-Kharrarah",time:"2:00 PM",loc:"Rawdat Al-Kharrarah, west of Riyadh",d:"An RC Days desert gathering at Rawdat Al-Kharrarah."},
   ar:{t:"تجمّع الجمعة في روضة الخرارة",time:"2:00 ظهرًا",loc:"روضة الخرارة، غرب مدينة الرياض",d:"تجمّع ارسي دايز البري في روضة الخرارة."}},
  {date:"",order:1,img:"img/yt1.jpg",link:"https://www.youtube.com/@RC_days/videos",
